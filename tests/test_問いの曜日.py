@@ -13,6 +13,9 @@ class 問いの曜日のテスト(unittest.TestCase):
         self._前 = compose.地域.地域
         self.addCleanup(setattr, compose.地域, "地域", self._前)
         compose.地域.地域 = {**self._前, "使う": {**self._前.get("使う", {}), "問いの曜日配り": True}}
+        # ほかのテストが地域を福井に入れ替えたままのことがあるので、県名もこのテストの中で決める
+        self.addCleanup(setattr, compose.地域, "県名", compose.地域.県名)
+        compose.地域.県名 = "石川"
 
     def test_設定が無ければ何も足さない(self):
         compose.地域.地域 = {**self._前, "使う": {}}
