@@ -7,8 +7,8 @@
    "area": "金沢駅",
    "region": "金沢",
    "rating": 4.39,
-   "reviews": 12664,
-   "price": 7187,
+   "reviews": 12683,
+   "price": 6037,
    "kind": null,
    "pick": false,
    "text": "金沢駅から徒歩2分 天然温泉大浴場・サウナ完備",
@@ -21,7 +21,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D53171",
    "image": "https://trvimg.r10s.jp/share/HOTEL/53171/53171.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 1616,
@@ -30,7 +30,7 @@
    "area": "山代温泉",
    "region": "加賀",
    "rating": 4.56,
-   "reviews": 3843,
+   "reviews": 3858,
    "price": 11880,
    "kind": null,
    "pick": false,
@@ -43,7 +43,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D1616",
    "image": "https://trvimg.r10s.jp/share/HOTEL/1616/1616.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 2050,
@@ -52,8 +52,8 @@
    "area": "金沢駅",
    "region": "金沢",
    "rating": 4.68,
-   "reviews": 2895,
-   "price": 7905,
+   "reviews": 2900,
+   "price": 8585,
    "kind": null,
    "pick": false,
    "text": "ＪＲ金沢駅兼六園口（東口）より徒歩３分程の高層ホテル",
@@ -63,7 +63,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D2050",
    "image": "https://trvimg.r10s.jp/share/HOTEL/2050/2050.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 547,
@@ -71,8 +71,8 @@
    "city": "金沢市",
    "area": "金沢駅",
    "region": "金沢",
-   "rating": 4.1,
-   "reviews": 8697,
+   "rating": 4.11,
+   "reviews": 8711,
    "price": 4230,
    "kind": null,
    "pick": false,
@@ -85,7 +85,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D547",
    "image": "https://trvimg.r10s.jp/share/HOTEL/547/547.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 18391,
@@ -94,7 +94,7 @@
    "area": "香林坊・片町",
    "region": "金沢",
    "rating": 4.15,
-   "reviews": 7417,
+   "reviews": 7439,
    "price": 3960,
    "kind": null,
    "pick": false,
@@ -107,7 +107,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D18391",
    "image": "https://trvimg.r10s.jp/share/HOTEL/18391/18391.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 14380,
@@ -115,8 +115,8 @@
    "city": "小松市",
    "area": "粟津温泉",
    "region": "加賀",
-   "rating": 4.21,
-   "reviews": 6435,
+   "rating": 4.18,
+   "reviews": 6440,
    "price": 14520,
    "kind": null,
    "pick": false,
@@ -129,7 +129,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D14380",
    "image": "https://trvimg.r10s.jp/share/HOTEL/14380/14380.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 9004,
@@ -137,9 +137,9 @@
    "city": "金沢市",
    "area": "東山・兼六園",
    "region": "金沢",
-   "rating": 4.57,
-   "reviews": 2913,
-   "price": 6000,
+   "rating": 4.56,
+   "reviews": 2918,
+   "price": 5750,
    "kind": null,
    "pick": false,
    "text": "金沢城のすぐ側で美肌の湯と金沢美食、そして心温まるおもてなしに癒されて日常をひと休みしませんか",
@@ -152,7 +152,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D9004",
    "image": "https://trvimg.r10s.jp/share/HOTEL/9004/9004.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 67124,
@@ -160,8 +160,8 @@
    "city": "加賀市",
    "area": "山中温泉",
    "region": "加賀",
-   "rating": 4.74,
-   "reviews": 1751,
+   "rating": 4.75,
+   "reviews": 1766,
    "price": 20500,
    "kind": null,
    "pick": false,
@@ -175,7 +175,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D67124",
    "image": "https://trvimg.r10s.jp/share/HOTEL/67124/67124.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 68251,
@@ -184,8 +184,8 @@
    "area": "山中温泉",
    "region": "加賀",
    "rating": 4.62,
-   "reviews": 2029,
-   "price": 16000,
+   "reviews": 2054,
+   "price": 10000,
    "kind": null,
    "pick": false,
    "text": "≪全室リバービュー・夕食時飲み放題≫渓流沿いの露天風呂と旬の加賀料理を堪能",
@@ -196,7 +196,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D68251",
    "image": "https://trvimg.r10s.jp/share/HOTEL/68251/68251.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 1426,
@@ -205,7 +205,7 @@
    "area": "香林坊・片町",
    "region": "金沢",
    "rating": 4.51,
-   "reviews": 2410,
+   "reviews": 2411,
    "price": 5700,
    "kind": null,
    "pick": false,
@@ -216,7 +216,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D1426",
    "image": "https://trvimg.r10s.jp/share/HOTEL/1426/1426.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 263,
@@ -224,8 +224,8 @@
    "city": "金沢市",
    "area": "金沢駅",
    "region": "金沢",
-   "rating": 4.31,
-   "reviews": 3382,
+   "rating": 4.3,
+   "reviews": 3389,
    "price": 5707,
    "kind": null,
    "pick": false,
@@ -235,7 +235,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D263",
    "image": "https://trvimg.r10s.jp/share/HOTEL/263/263.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 4853,
@@ -244,7 +244,7 @@
    "area": "山中温泉",
    "region": "加賀",
    "rating": 4.26,
-   "reviews": 3501,
+   "reviews": 3506,
    "price": 8800,
    "kind": null,
    "pick": false,
@@ -258,7 +258,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D4853",
    "image": "https://trvimg.r10s.jp/share/HOTEL/4853/4853.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 11043,
@@ -267,7 +267,7 @@
    "area": "山代温泉",
    "region": "加賀",
    "rating": 4.48,
-   "reviews": 2229,
+   "reviews": 2233,
    "price": 9900,
    "kind": null,
    "pick": false,
@@ -282,7 +282,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D11043",
    "image": "https://trvimg.r10s.jp/share/HOTEL/11043/11043.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 147638,
@@ -291,7 +291,7 @@
    "area": "金沢駅",
    "region": "金沢",
    "rating": 4.14,
-   "reviews": 4165,
+   "reviews": 4186,
    "price": 2200,
    "kind": null,
    "pick": false,
@@ -301,7 +301,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D147638",
    "image": "https://trvimg.r10s.jp/share/HOTEL/147638/147638.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 65976,
@@ -309,16 +309,16 @@
    "city": "金沢市",
    "area": "金沢駅",
    "region": "金沢",
-   "rating": 4.15,
-   "reviews": 3947,
-   "price": 3100,
+   "rating": 4.16,
+   "reviews": 3955,
+   "price": 2780,
    "kind": null,
    "pick": false,
    "text": "ＪＲ金沢駅西口（金沢港口）直結のビジネスホテルです",
    "features": [],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D65976",
    "image": "https://trvimg.r10s.jp/share/HOTEL/65976/65976.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 2120,
@@ -326,8 +326,8 @@
    "city": "金沢市",
    "area": "香林坊・片町",
    "region": "金沢",
-   "rating": 4.09,
-   "reviews": 2938,
+   "rating": 4.1,
+   "reviews": 2945,
    "price": 3780,
    "kind": null,
    "pick": false,
@@ -337,7 +337,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D2120",
    "image": "https://trvimg.r10s.jp/share/HOTEL/2120/2120.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 40312,
@@ -345,8 +345,8 @@
    "city": "加賀市",
    "area": "山中温泉",
    "region": "加賀",
-   "rating": 4.56,
-   "reviews": 1036,
+   "rating": 4.54,
+   "reviews": 1050,
    "price": 8800,
    "kind": null,
    "pick": false,
@@ -360,7 +360,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D40312",
    "image": "https://trvimg.r10s.jp/share/HOTEL/40312/40312.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 153452,
@@ -370,7 +370,7 @@
    "region": "金沢",
    "rating": 4.65,
    "reviews": 804,
-   "price": 24662,
+   "price": 20768,
    "kind": null,
    "pick": false,
    "text": "2022楽天ゴールドアワード＆日本の宿47 ダブル受賞",
@@ -382,29 +382,30 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D153452",
    "image": "https://trvimg.r10s.jp/share/HOTEL/153452/153452.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
-   "id": 28073,
-   "name": "粟津温泉 法師",
-   "city": "小松市",
-   "area": "粟津温泉",
-   "region": "加賀",
-   "rating": 4.13,
-   "reviews": 1799,
-   "price": 8044,
+   "id": 4806,
+   "name": "the b 金沢片町",
+   "city": "金沢市",
+   "area": "香林坊・片町",
+   "region": "金沢",
+   "rating": 4.31,
+   "reviews": 1294,
+   "price": 1966,
    "kind": null,
    "pick": false,
-   "text": "養老二年開湯！伝承一千三百年の歴史ある日本の宿",
+   "text": "北陸エリア初進出 ｔｈｅ ｂ 金沢片町が８月１日グランドオープン",
    "features": [
     "温泉",
     "露天風呂",
-    "サウナ",
-    "大浴場"
+    "大浴場",
+    "朝食バイキング",
+    "チェックアウト遅め"
    ],
-   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D28073",
-   "image": "https://trvimg.r10s.jp/share/HOTEL/28073/28073.jpg",
-   "checked": "2026-11-23"
+   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D4806",
+   "image": "https://trvimg.r10s.jp/share/HOTEL/4806/4806.jpg",
+   "checked": "2026-11-30"
   },
   {
    "id": 5566,
@@ -413,7 +414,7 @@
    "area": "山代温泉",
    "region": "加賀",
    "rating": 4.08,
-   "reviews": 1910,
+   "reviews": 1914,
    "price": 11500,
    "kind": null,
    "pick": false,
@@ -428,43 +429,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D5566",
    "image": "https://trvimg.r10s.jp/share/HOTEL/5566/5566.jpg",
-   "checked": "2026-11-23"
-  },
-  {
-   "id": 2123,
-   "name": "アパホテル〈小松〉",
-   "city": "小松市",
-   "area": "小松",
-   "region": "加賀",
-   "rating": 4.02,
-   "reviews": 2103,
-   "price": 4230,
-   "kind": null,
-   "pick": false,
-   "text": "2026年6月1日より無料朝食提供開始",
-   "features": [],
-   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D2123",
-   "image": "https://trvimg.r10s.jp/share/HOTEL/2123/2123.jpg",
-   "checked": "2026-11-23"
-  },
-  {
-   "id": 4806,
-   "name": "the b 金沢片町",
-   "city": "金沢市",
-   "area": "香林坊・片町",
-   "region": "金沢",
-   "rating": 4.29,
-   "reviews": 1291,
-   "price": 2218,
-   "kind": null,
-   "pick": false,
-   "text": "北陸エリア初進出 ｔｈｅ ｂ 金沢片町が８月１日グランドオープン",
-   "features": [
-    "チェックアウト遅め"
-   ],
-   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D4806",
-   "image": "https://trvimg.r10s.jp/share/HOTEL/4806/4806.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 6191,
@@ -472,8 +437,8 @@
    "city": "加賀市",
    "area": "山代温泉",
    "region": "加賀",
-   "rating": 4.19,
-   "reviews": 1513,
+   "rating": 4.2,
+   "reviews": 1516,
    "price": 8470,
    "kind": null,
    "pick": false,
@@ -486,7 +451,29 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D6191",
    "image": "https://trvimg.r10s.jp/share/HOTEL/6191/6191.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
+  },
+  {
+   "id": 28073,
+   "name": "粟津温泉 法師",
+   "city": "小松市",
+   "area": "粟津温泉",
+   "region": "加賀",
+   "rating": 4.09,
+   "reviews": 1805,
+   "price": 8044,
+   "kind": null,
+   "pick": false,
+   "text": "養老二年開湯！伝承一千三百年の歴史ある日本の宿",
+   "features": [
+    "温泉",
+    "露天風呂",
+    "サウナ",
+    "大浴場"
+   ],
+   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D28073",
+   "image": "https://trvimg.r10s.jp/share/HOTEL/28073/28073.jpg",
+   "checked": "2026-11-30"
   },
   {
    "id": 10624,
@@ -494,9 +481,9 @@
    "city": "加賀市",
    "area": "山代温泉",
    "region": "加賀",
-   "rating": 4.34,
-   "reviews": 1040,
-   "price": 8470,
+   "rating": 4.38,
+   "reviews": 1042,
+   "price": 7260,
    "kind": null,
    "pick": false,
    "text": "自然と人の優しさ溢れる和の上質宿。加賀の旬のお料理と2種類の大浴場が自慢です",
@@ -508,7 +495,24 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D10624",
    "image": "https://trvimg.r10s.jp/share/HOTEL/10624/10624.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
+  },
+  {
+   "id": 2123,
+   "name": "アパホテル〈小松〉",
+   "city": "小松市",
+   "area": "小松",
+   "region": "加賀",
+   "rating": 3.97,
+   "reviews": 2113,
+   "price": 4230,
+   "kind": null,
+   "pick": false,
+   "text": "2026年6月1日より無料朝食提供開始",
+   "features": [],
+   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D2123",
+   "image": "https://trvimg.r10s.jp/share/HOTEL/2123/2123.jpg",
+   "checked": "2026-11-30"
   },
   {
    "id": 67297,
@@ -530,7 +534,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D67297",
    "image": "https://trvimg.r10s.jp/share/HOTEL/67297/67297.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 54213,
@@ -538,16 +542,16 @@
    "city": "金沢市",
    "area": "香林坊・片町",
    "region": "金沢",
-   "rating": 4.04,
-   "reviews": 1649,
-   "price": 4489,
+   "rating": 4.05,
+   "reviews": 1657,
+   "price": 4988,
    "kind": null,
    "pick": false,
    "text": "JR金沢駅からバスで10分で朝食・小学生以下添い寝無料のホテル",
    "features": [],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D54213",
    "image": "https://trvimg.r10s.jp/share/HOTEL/54213/54213.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 19323,
@@ -564,7 +568,7 @@
    "features": [],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D19323",
    "image": "https://trvimg.r10s.jp/share/HOTEL/19323/19323.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 28601,
@@ -572,8 +576,8 @@
    "city": "小松市",
    "area": "粟津温泉",
    "region": "加賀",
-   "rating": 4.22,
-   "reviews": 1038,
+   "rating": 4.24,
+   "reviews": 1040,
    "price": 8910,
    "kind": null,
    "pick": false,
@@ -585,48 +589,26 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D28601",
    "image": "https://trvimg.r10s.jp/share/HOTEL/28601/28601.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
-   "id": 178203,
-   "name": "変なホテル金沢 香林坊",
+   "id": 184120,
+   "name": "KOKO HOTEL Premier 金沢香林坊",
    "city": "金沢市",
    "area": "香林坊・片町",
    "region": "金沢",
-   "rating": 4.29,
-   "reviews": 901,
-   "price": 3510,
+   "rating": 4.33,
+   "reviews": 851,
+   "price": 4275,
    "kind": null,
    "pick": false,
-   "text": "非対面チェックインですがスタッフは24時間対応なので安心",
+   "text": "兼六園や金沢２１世紀美術館などの観光スポットも徒歩圏内の好立地",
    "features": [
     "チェックアウト遅め"
    ],
-   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D178203",
-   "image": "https://trvimg.r10s.jp/share/HOTEL/178203/178203.jpg",
-   "checked": "2026-11-23"
-  },
-  {
-   "id": 17927,
-   "name": "森の栖リゾート＆スパ",
-   "city": "加賀市",
-   "area": "山代温泉",
-   "region": "加賀",
-   "rating": 4.6,
-   "reviews": 537,
-   "price": 6600,
-   "kind": null,
-   "pick": false,
-   "text": "静寂な時間を愉しむことが、このえない贅沢であって欲しい",
-   "features": [
-    "温泉",
-    "露天風呂",
-    "サウナ",
-    "大浴場"
-   ],
-   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D17927",
-   "image": "https://trvimg.r10s.jp/share/HOTEL/17927/17927.jpg",
-   "checked": "2026-11-23"
+   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D184120",
+   "image": "https://trvimg.r10s.jp/share/HOTEL/184120/184120.jpg",
+   "checked": "2026-11-30"
   },
   {
    "id": 74519,
@@ -634,8 +616,8 @@
    "city": "加賀市",
    "area": "片山津温泉",
    "region": "加賀",
-   "rating": 3.91,
-   "reviews": 1642,
+   "rating": 3.93,
+   "reviews": 1646,
    "price": 8200,
    "kind": null,
    "pick": false,
@@ -649,7 +631,29 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D74519",
    "image": "https://trvimg.r10s.jp/share/HOTEL/74519/74519.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
+  },
+  {
+   "id": 17927,
+   "name": "森の栖リゾート＆スパ",
+   "city": "加賀市",
+   "area": "山代温泉",
+   "region": "加賀",
+   "rating": 4.59,
+   "reviews": 539,
+   "price": 7700,
+   "kind": null,
+   "pick": false,
+   "text": "静寂な時間を愉しむことが、このえない贅沢であって欲しい",
+   "features": [
+    "温泉",
+    "露天風呂",
+    "サウナ",
+    "大浴場"
+   ],
+   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D17927",
+   "image": "https://trvimg.r10s.jp/share/HOTEL/17927/17927.jpg",
+   "checked": "2026-11-30"
   },
   {
    "id": 38847,
@@ -658,7 +662,7 @@
    "area": "能美",
    "region": "加賀",
    "rating": 4.72,
-   "reviews": 437,
+   "reviews": 438,
    "price": 20625,
    "kind": null,
    "pick": false,
@@ -671,7 +675,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D38847",
    "image": "https://trvimg.r10s.jp/share/HOTEL/38847/38847.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 30835,
@@ -680,8 +684,8 @@
    "area": "湯涌",
    "region": "金沢",
    "rating": 4.61,
-   "reviews": 502,
-   "price": 19635,
+   "reviews": 504,
+   "price": 17325,
    "kind": null,
    "pick": false,
    "text": "金沢市街から車で15分〜20分。金沢の奥座敷",
@@ -692,7 +696,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D30835",
    "image": "https://trvimg.r10s.jp/share/HOTEL/30835/30835.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 2130,
@@ -701,8 +705,8 @@
    "area": "小松",
    "region": "加賀",
    "rating": 3.79,
-   "reviews": 1850,
-   "price": 6400,
+   "reviews": 1855,
+   "price": 5680,
    "kind": null,
    "pick": false,
    "text": "北陸・石川のご当地朝食 / 大浴殿・サウナ・露天風呂完備 / 宴会場・会議場もあり（要予約）",
@@ -714,24 +718,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D2130",
    "image": "https://trvimg.r10s.jp/share/HOTEL/2130/2130.jpg",
-   "checked": "2026-11-23"
-  },
-  {
-   "id": 165187,
-   "name": "ホテルグランビナリオKOMATSU",
-   "city": "小松市",
-   "area": "小松",
-   "region": "加賀",
-   "rating": 4.36,
-   "reviews": 631,
-   "price": 5574,
-   "kind": null,
-   "pick": false,
-   "text": "ＪＲ小松駅に隣接。余裕の広さを誇る客室と最新の設備でインバウンドへも対応",
-   "features": [],
-   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D165187",
-   "image": "https://trvimg.r10s.jp/share/HOTEL/165187/165187.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 181399,
@@ -740,7 +727,7 @@
    "area": "小松",
    "region": "加賀",
    "rating": 4.28,
-   "reviews": 708,
+   "reviews": 717,
    "price": 4140,
    "kind": null,
    "pick": false,
@@ -750,7 +737,24 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D181399",
    "image": "https://trvimg.r10s.jp/share/HOTEL/181399/181399.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
+  },
+  {
+   "id": 165187,
+   "name": "ホテルグランビナリオKOMATSU",
+   "city": "小松市",
+   "area": "小松",
+   "region": "加賀",
+   "rating": 4.35,
+   "reviews": 635,
+   "price": 5574,
+   "kind": null,
+   "pick": false,
+   "text": "ＪＲ小松駅に隣接。余裕の広さを誇る客室と最新の設備でインバウンドへも対応",
+   "features": [],
+   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D165187",
+   "image": "https://trvimg.r10s.jp/share/HOTEL/165187/165187.jpg",
+   "checked": "2026-11-30"
   },
   {
    "id": 67313,
@@ -759,7 +763,7 @@
    "area": "小松",
    "region": "加賀",
    "rating": 4.22,
-   "reviews": 729,
+   "reviews": 734,
    "price": 5425,
    "kind": null,
    "pick": false,
@@ -770,26 +774,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D67313",
    "image": "https://trvimg.r10s.jp/share/HOTEL/67313/67313.jpg",
-   "checked": "2026-11-23"
-  },
-  {
-   "id": 1178,
-   "name": "ホテルエアポート小松",
-   "city": "小松市",
-   "area": "小松",
-   "region": "加賀",
-   "rating": 4.06,
-   "reviews": 924,
-   "price": 2142,
-   "kind": null,
-   "pick": false,
-   "text": "JR小松駅(西口)より徒歩2分の好立地 アクセスも抜群♪ようこそ! 観光・伝統・産業と食の町小松へ♪",
-   "features": [
-    "チェックアウト遅め"
-   ],
-   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D1178",
-   "image": "https://trvimg.r10s.jp/share/HOTEL/1178/1178.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 196302,
@@ -797,8 +782,8 @@
    "city": "加賀市",
    "area": "山中温泉",
    "region": "加賀",
-   "rating": 4.37,
-   "reviews": 542,
+   "rating": 4.38,
+   "reviews": 552,
    "price": 11280,
    "kind": null,
    "pick": false,
@@ -813,7 +798,24 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D196302",
    "image": "https://trvimg.r10s.jp/share/HOTEL/196302/196302.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
+  },
+  {
+   "id": 18749,
+   "name": "ハイパーホテル小松",
+   "city": "小松市",
+   "area": "小松",
+   "region": "加賀",
+   "rating": 3.8,
+   "reviews": 1391,
+   "price": 3367,
+   "kind": null,
+   "pick": false,
+   "text": "小松駅徒歩30秒 全室エアーウィーブ導入!! 高速Ｗi-Ｆi",
+   "features": [],
+   "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D18749",
+   "image": "https://trvimg.r10s.jp/share/HOTEL/18749/18749.jpg",
+   "checked": "2026-11-30"
   },
   {
    "id": 29093,
@@ -836,7 +838,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D29093",
    "image": "https://trvimg.r10s.jp/share/HOTEL/29093/29093.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 108761,
@@ -844,8 +846,8 @@
    "city": "小松市",
    "area": "粟津温泉",
    "region": "加賀",
-   "rating": 4,
-   "reviews": 734,
+   "rating": 3.98,
+   "reviews": 740,
    "price": 9700,
    "kind": null,
    "pick": false,
@@ -859,7 +861,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D108761",
    "image": "https://trvimg.r10s.jp/share/HOTEL/108761/108761.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 7019,
@@ -867,8 +869,8 @@
    "city": "能美市",
    "area": "能美",
    "region": "加賀",
-   "rating": 4.06,
-   "reviews": 594,
+   "rating": 4.05,
+   "reviews": 598,
    "price": 9900,
    "kind": null,
    "pick": false,
@@ -881,7 +883,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D7019",
    "image": "https://trvimg.r10s.jp/share/HOTEL/7019/7019.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 67323,
@@ -889,8 +891,8 @@
    "city": "小松市",
    "area": "粟津温泉",
    "region": "加賀",
-   "rating": 3.95,
-   "reviews": 595,
+   "rating": 3.99,
+   "reviews": 598,
    "price": 4620,
    "kind": null,
    "pick": false,
@@ -900,7 +902,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D67323",
    "image": "https://trvimg.r10s.jp/share/HOTEL/67323/67323.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 184091,
@@ -908,8 +910,8 @@
    "city": "小松市",
    "area": "粟津温泉",
    "region": "加賀",
-   "rating": 4.12,
-   "reviews": 403,
+   "rating": 4.11,
+   "reviews": 404,
    "price": 8100,
    "kind": null,
    "pick": false,
@@ -924,7 +926,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D184091",
    "image": "https://trvimg.r10s.jp/share/HOTEL/184091/184091.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 14819,
@@ -932,7 +934,7 @@
    "city": "金沢市",
    "area": "東山・兼六園",
    "region": "金沢",
-   "rating": 4.76,
+   "rating": 4.74,
    "reviews": 133,
    "price": 8800,
    "kind": null,
@@ -941,7 +943,7 @@
    "features": [],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D14819",
    "image": "https://trvimg.r10s.jp/share/HOTEL/14819/14819.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 130490,
@@ -949,8 +951,8 @@
    "city": "金沢市",
    "area": "湯涌",
    "region": "金沢",
-   "rating": 4.76,
-   "reviews": 110,
+   "rating": 4.77,
+   "reviews": 111,
    "price": 11600,
    "kind": null,
    "pick": false,
@@ -962,7 +964,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D130490",
    "image": "https://trvimg.r10s.jp/share/HOTEL/130490/130490.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 109160,
@@ -970,7 +972,7 @@
    "city": "金沢市",
    "area": "湯涌",
    "region": "金沢",
-   "rating": 4.19,
+   "rating": 4.16,
    "reviews": 183,
    "price": 19400,
    "kind": null,
@@ -983,7 +985,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D109160",
    "image": "https://trvimg.r10s.jp/share/HOTEL/109160/109160.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 19996,
@@ -991,8 +993,8 @@
    "city": "金沢市",
    "area": "湯涌",
    "region": "金沢",
-   "rating": 3.88,
-   "reviews": 262,
+   "rating": 3.89,
+   "reviews": 263,
    "price": 19250,
    "kind": null,
    "pick": false,
@@ -1004,7 +1006,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D19996",
    "image": "https://trvimg.r10s.jp/share/HOTEL/19996/19996.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 7794,
@@ -1023,7 +1025,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D7794",
    "image": "https://trvimg.r10s.jp/share/HOTEL/7794/7794.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 193070,
@@ -1031,8 +1033,8 @@
    "city": "金沢市",
    "area": "東山・兼六園",
    "region": "金沢",
-   "rating": 4.73,
-   "reviews": 60,
+   "rating": 4.72,
+   "reviews": 61,
    "price": 7725,
    "kind": null,
    "pick": false,
@@ -1043,7 +1045,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D193070",
    "image": "https://trvimg.r10s.jp/share/HOTEL/193070/193070.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 167495,
@@ -1053,7 +1055,7 @@
    "region": "金沢",
    "rating": 4.69,
    "reviews": 44,
-   "price": 32450,
+   "price": 31500,
    "kind": null,
    "pick": false,
    "text": "2018年6月オープン「金沢湯涌温泉 古香里庵」全4室温泉露天風呂付と食事処は個室",
@@ -1063,7 +1065,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D167495",
    "image": "https://trvimg.r10s.jp/share/HOTEL/167495/167495.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 187162,
@@ -1082,7 +1084,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D187162",
    "image": "https://trvimg.r10s.jp/share/HOTEL/187162/187162.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 184629,
@@ -1092,14 +1094,14 @@
    "region": "金沢",
    "rating": 3.93,
    "reviews": 33,
-   "price": 2200,
+   "price": 2050,
    "kind": null,
    "pick": false,
    "text": "金沢市内の人気観光スポットまで徒歩圏内",
    "features": [],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D184629",
    "image": "https://trvimg.r10s.jp/share/HOTEL/184629/184629.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 151448,
@@ -1118,7 +1120,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D151448",
    "image": "https://trvimg.r10s.jp/share/HOTEL/151448/151448.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   },
   {
    "id": 75255,
@@ -1139,7 +1141,7 @@
    ],
    "url": "https://hb.afl.rakuten.co.jp/hgc/57d349d5.b23354d5.57d349d6.03cbb5c1/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fif%2FuPw0Q%2F%3Ff_no%3D75255",
    "image": "https://trvimg.r10s.jp/share/HOTEL/75255/75255.jpg",
-   "checked": "2026-11-23"
+   "checked": "2026-11-30"
   }
  ]
 }
