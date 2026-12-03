@@ -1,127 +1,61 @@
 {
   "リポジトリ": "yu-fukui/ishikawa-odekake",
-  "作成時刻": "2026-12-02 20:03 JST",
-  "今日": "2026-12-02",
-  "状態": "ok",
+  "作成時刻": "2026-12-03 20:01 JST",
+  "今日": "2026-12-03",
+  "状態": "要確認",
   "明日のキュー": {
-    "対象日": "2026-12-03",
-    "本数": 10,
+    "対象日": "2026-12-04",
+    "本数": 4,
     "予定本数": 10,
-    "足りない": 0,
+    "足りない": 6,
     "時刻": [
       "06:00",
       "08:00",
       "10:00",
-      "12:00",
-      "14:00",
-      "17:00",
-      "19:00",
-      "21:00",
-      "22:00",
-      "23:00"
+      "15:00"
     ],
     "同じ時刻が2本以上": [],
     "読めない行": [],
     "投稿": [
       {
-        "id": "p-2026120206-mlzv",
+        "id": "p-2026120306-pjfq",
         "時刻": "06:00",
-        "1行目": "野々市市御経塚に、朝から夜まで使えるオールデイカフェ「Mano All Day ",
-        "文字数": 102,
+        "1行目": "金沢市幸町のクッキーとコーヒーの店「hungry Cookies（ハングリークッ",
+        "文字数": 123,
         "本文にリンク": false,
         "続きにリンク": true,
         "出典元あり": true,
         "PRあり": false
       },
       {
-        "id": "p-2026120208-8ams",
+        "id": "p-2026120308-puzf",
         "時刻": "08:00",
-        "1行目": "金沢の隠れ家イタリアン「Ristorante SUGIYAMA（リストランテ ス",
-        "文字数": 113,
+        "1行目": "金沢市の「ナナンテア」は、花に囲まれて過ごすティータイムの店です。",
+        "文字数": 81,
         "本文にリンク": false,
         "続きにリンク": true,
         "出典元あり": true,
         "PRあり": false
       },
       {
-        "id": "p-2026120210-5x99",
+        "id": "p-2026120310-nr4r",
         "時刻": "10:00",
-        "1行目": "金沢市入江の精肉店「RRS MEAT リョウマくんのお店」は、能登牛や能登豚を扱",
-        "文字数": 108,
+        "1行目": "小松市今江町6丁目に、親子で始めた小さな喫茶店「喫茶コビト」があります。",
+        "文字数": 62,
         "本文にリンク": false,
         "続きにリンク": true,
         "出典元あり": true,
         "PRあり": false
       },
       {
-        "id": "p-2026120212-fa5o",
-        "時刻": "12:00",
-        "1行目": "12月24日にオープンする、金沢市の石川県庁19階の展望ロビーカフェ「HUM＆G",
-        "文字数": 177,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026120214-tgoa",
-        "時刻": "14:00",
-        "1行目": "県外の友だちに「それ、どういう意味？」と聞かれて、説明に困った石川の言葉を1つだ",
-        "文字数": 110,
-        "本文にリンク": false,
-        "続きにリンク": false,
-        "出典元あり": false,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026120217-rarh",
-        "時刻": "17:00",
-        "1行目": "金沢市此花町のライブ1ビル1Fに、居酒屋「OH！猪口（おちょこ）」があります。",
-        "文字数": 79,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026120219-8130",
-        "時刻": "19:00",
-        "1行目": "金沢市片町のスクランブル交差点そばに、ラーメン店「金澤麺屋 匠 sho」がありま",
-        "文字数": 88,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026120221-ikf3",
-        "時刻": "21:00",
-        "1行目": "金沢市本町、金沢駅前の別院通りに、唐揚げ専門店「ゴッドママからあげ キッチン和桜",
-        "文字数": 78,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026120222-gnj5",
-        "時刻": "22:00",
-        "1行目": "カニを選びたい。でも、どれが石川の港に揚がったものか分からない。",
-        "文字数": 205,
+        "id": "p-2026120415-ep0r",
+        "時刻": "15:00",
+        "1行目": "【石川】露天風呂がある宿3選",
+        "文字数": 95,
         "本文にリンク": false,
         "続きにリンク": true,
         "出典元あり": false,
         "PRあり": true
-      },
-      {
-        "id": "p-2026120223-elt8",
-        "時刻": "23:00",
-        "1行目": "金沢エムザに、カレーの「ゴーゴーカレー 金沢エムザ店」があります。",
-        "文字数": 70,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
       }
     ]
   },
@@ -137,8 +71,8 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46838790861"
       },
       "最後の成功": "2026-12-02 17:09 JST",
-      "今日走ったか": true,
-      "24時間の実行": 1,
+      "今日走ったか": false,
+      "24時間の実行": 0,
       "24時間の失敗": 0,
       "判定": "成功"
     },
@@ -169,8 +103,8 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46838721325"
       },
       "最後の成功": "2026-12-02 17:09 JST",
-      "今日走ったか": true,
-      "24時間の実行": 1,
+      "今日走ったか": false,
+      "24時間の実行": 0,
       "24時間の失敗": 0,
       "最後の失敗": {
         "時刻": "2026-12-01 08:31 JST",
@@ -205,12 +139,12 @@
       "ファイル": "health-snapshot.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-02 20:02 JST",
+        "時刻": "2026-12-03 20:01 JST",
         "結果": "in_progress",
         "きっかけ": "workflow_run",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46867300760"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/47091856794"
       },
-      "最後の成功": "2026-12-02 18:17 JST",
+      "最後の成功": "2026-12-02 20:02 JST",
       "今日走ったか": true,
       "24時間の実行": 2,
       "24時間の失敗": 0,
@@ -257,14 +191,14 @@
       "ファイル": "neta-collect.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-11-30 07:00 JST",
+        "時刻": "2026-12-03 07:00 JST",
         "結果": "success",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46315315794"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46980470247"
       },
-      "最後の成功": "2026-11-30 07:00 JST",
-      "今日走ったか": false,
-      "24時間の実行": 0,
+      "最後の成功": "2026-12-03 07:00 JST",
+      "今日走ったか": true,
+      "24時間の実行": 1,
       "24時間の失敗": 0,
       "最後の失敗": {
         "時刻": "2026-10-19 09:20 JST",
@@ -277,14 +211,14 @@
       "ファイル": "odekake.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-01 14:41 JST",
+        "時刻": "2026-12-02 22:01 JST",
         "結果": "success",
         "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46584749839"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46887160437"
       },
-      "最後の成功": "2026-12-01 14:41 JST",
+      "最後の成功": "2026-12-02 22:01 JST",
       "今日走ったか": false,
-      "24時間の実行": 0,
+      "24時間の実行": 1,
       "24時間の失敗": 0,
       "判定": "成功"
     },
@@ -313,12 +247,12 @@
       "ファイル": "status-numbers.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-02 07:50 JST",
+        "時刻": "2026-12-03 07:50 JST",
         "結果": "success",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46763899875"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46988955244"
       },
-      "最後の成功": "2026-12-02 07:50 JST",
+      "最後の成功": "2026-12-03 07:50 JST",
       "今日走ったか": true,
       "24時間の実行": 2,
       "24時間の失敗": 0,
@@ -333,15 +267,15 @@
       "ファイル": "test.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-01 20:48 JST",
+        "時刻": "2026-12-02 20:48 JST",
         "結果": "success",
         "きっかけ": "push",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46640052514"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46874883327"
       },
-      "最後の成功": "2026-12-01 20:48 JST",
+      "最後の成功": "2026-12-02 20:48 JST",
       "今日走ったか": false,
-      "24時間の実行": 3,
-      "24時間の失敗": 1,
+      "24時間の実行": 2,
+      "24時間の失敗": 0,
       "最後の失敗": {
         "時刻": "2026-12-01 20:48 JST",
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46639985643"
@@ -369,32 +303,37 @@
       "ファイル": "threads-compose.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-02 20:00 JST",
-        "結果": "success",
+        "時刻": "2026-12-03 20:00 JST",
+        "結果": "failure",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46866916132"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/47091717984"
       },
       "最後の成功": "2026-12-02 20:00 JST",
       "今日走ったか": true,
       "24時間の実行": 1,
-      "24時間の失敗": 0,
+      "24時間の失敗": 1,
       "最後の失敗": {
-        "時刻": "2026-11-30 20:00 JST",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46405270047"
+        "時刻": "2026-12-03 20:00 JST",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/47091717984",
+        "理由": [
+          "compose: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog",
+          "compose: 予備が足りず、空いたままの枠: 12:00、17:00、19:00、21:00、23:00",
+          "compose: 10:00 を予備で埋めました：小松市今江町6丁目に、親子で始めた小さな喫茶店「喫茶コビト」があります。"
+        ]
       },
-      "判定": "成功"
+      "判定": "失敗"
     },
     {
       "名前": "Threads 予約投稿",
       "ファイル": "threads-post.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-02 20:00 JST",
+        "時刻": "2026-12-03 20:00 JST",
         "結果": "success",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46866926746"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/47091732405"
       },
-      "最後の成功": "2026-12-02 20:00 JST",
+      "最後の成功": "2026-12-03 20:00 JST",
       "今日走ったか": true,
       "24時間の実行": 100,
       "24時間の失敗": 0,
@@ -427,8 +366,8 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46836605311"
       },
       "最後の成功": "2026-12-02 16:54 JST",
-      "今日走ったか": true,
-      "24時間の実行": 1,
+      "今日走ったか": false,
+      "24時間の実行": 0,
       "24時間の失敗": 0,
       "最後の失敗": {
         "時刻": "2026-10-14 02:34 JST",
@@ -441,16 +380,19 @@
       "ファイル": "pages-build-deployment",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-02 20:02 JST",
-        "結果": "in_progress",
+        "時刻": "2026-12-03 20:01 JST",
+        "結果": "success",
         "きっかけ": "dynamic",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/46867267349"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/47091824934"
       },
-      "最後の成功": "2026-12-02 18:18 JST",
+      "最後の成功": "2026-12-03 20:01 JST",
       "今日走ったか": true,
-      "24時間の実行": 12,
+      "24時間の実行": 30,
       "24時間の失敗": 0,
-      "判定": "実行中"
+      "判定": "成功"
     }
+  ],
+  "警告": [
+    "翌日ぶんの作成（threads-compose.yml）が今日失敗しています。理由：[\"compose: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://"
   ]
 }
