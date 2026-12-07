@@ -59,6 +59,7 @@ jobs:
           # Threads のトピック（2026-11-23 統括決定）。出す日の通し番号が偶数の日だけ付け、付けない日と2週比べる
           THREADS_TOPIC: "石川"
           THREADS_TOPIC_FROM: "2026-11-24"
+          THREADS_TOPIC_EVERYDAY_FROM: "2026-12-07"   # 2026-12-07 統括：2週比べて石川は「あり」が上だったので毎日付ける
         run: |
           args="post --limit ${LIMIT:-5}"
           if [ "${DRY_RUN}" = "true" ]; then

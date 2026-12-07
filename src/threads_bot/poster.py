@@ -45,6 +45,10 @@ def トピック(item: QueueItem) -> str | None:
     始め = os.environ.get("THREADS_TOPIC_FROM", "").strip()
     if 始め and 日.isoformat() < 始め:
         return None
+    # 比べ終わって「毎日付ける」と決まった地域は、THREADS_TOPIC_EVERYDAY_FROM の日から毎日付ける（2026-12-07 統括：石川は毎日）
+    毎日 = os.environ.get("THREADS_TOPIC_EVERYDAY_FROM", "").strip()
+    if 毎日 and 日.isoformat() >= 毎日:
+        return 語
     return 語 if 日.toordinal() % 2 == 0 else None
 
 

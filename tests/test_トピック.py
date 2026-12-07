@@ -27,6 +27,13 @@ class トピックのテスト(unittest.TestCase):
         self.assertIsNone(トピック(投稿("2026-11-24", reply_to="123")))
         self.assertIsNone(トピック(投稿("2026-11-25", reply_to="123")))
 
+    @mock.patch.dict(os.environ, {"THREADS_TOPIC": "石川", "THREADS_TOPIC_FROM": "2026-11-24", "THREADS_TOPIC_EVERYDAY_FROM": "2026-12-07"})
+    def test_毎日と決まった日からは毎日付ける(self):
+        self.assertEqual({トピック(投稿("2026-12-05")), トピック(投稿("2026-12-06"))}, {"石川", None})
+        self.assertEqual(トピック(投稿("2026-12-07")), "石川")
+        self.assertEqual(トピック(投稿("2026-12-08")), "石川")
+        self.assertIsNone(トピック(投稿("2026-12-08", reply_to="123")))
+
     @mock.patch.dict(os.environ, {}, clear=True)
     def test_語が無ければ付けない(self):
         self.assertIsNone(トピック(投稿("2026-11-24")))
