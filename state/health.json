@@ -1,30 +1,17 @@
 {
   "リポジトリ": "yu-fukui/ishikawa-odekake",
-  "作成時刻": "2026-12-12 20:00 JST",
-  "今日": "2026-12-12",
+  "作成時刻": "2026-12-13 12:06 JST",
+  "今日": "2026-12-13",
   "状態": "要確認",
   "明日のキュー": {
-    "対象日": "2026-12-13",
-    "本数": 1,
+    "対象日": "2026-12-14",
+    "本数": 0,
     "予定本数": 10,
-    "足りない": 9,
-    "時刻": [
-      "15:00"
-    ],
+    "足りない": 10,
+    "時刻": [],
     "同じ時刻が2本以上": [],
     "読めない行": [],
-    "投稿": [
-      {
-        "id": "p-2026121315-btk2",
-        "時刻": "15:00",
-        "1行目": "【石川】加賀の温泉に泊まれる宿3選",
-        "文字数": 88,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": false,
-        "PRあり": true
-      }
-    ]
+    "投稿": []
   },
   "ワークフロー": [
     {
@@ -32,18 +19,18 @@
       "ファイル": "affiliate-check.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-12 12:36 JST",
+        "時刻": "2026-12-13 11:10 JST",
         "結果": "failure",
         "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48926105581"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49054988744"
       },
       "最後の成功": "2026-12-03 21:46 JST",
       "今日走ったか": true,
-      "24時間の実行": 1,
-      "24時間の失敗": 1,
+      "24時間の実行": 2,
+      "24時間の失敗": 2,
       "最後の失敗": {
-        "時刻": "2026-12-12 12:36 JST",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48926105581",
+        "時刻": "2026-12-13 11:10 JST",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49054988744",
         "理由": [
           "check: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-dep",
           "check: Process completed with exit code 128."
@@ -80,18 +67,18 @@
       "ファイル": "balance-check.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-12 12:35 JST",
+        "時刻": "2026-12-13 11:09 JST",
         "結果": "failure",
         "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48925995810"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49054851207"
       },
       "最後の成功": "2026-12-02 17:09 JST",
       "今日走ったか": true,
-      "24時間の実行": 1,
-      "24時間の失敗": 1,
+      "24時間の実行": 2,
+      "24時間の失敗": 2,
       "最後の失敗": {
-        "時刻": "2026-12-12 12:35 JST",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48925995810",
+        "時刻": "2026-12-13 11:09 JST",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49054851207",
         "理由": [
           "check: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-dep",
           "check: Process completed with exit code 128."
@@ -126,14 +113,14 @@
       "ファイル": "health-snapshot.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-12 20:00 JST",
+        "時刻": "2026-12-13 12:06 JST",
         "結果": "in_progress",
-        "きっかけ": "workflow_run",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48966222611"
+        "きっかけ": "schedule",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49059775429"
       },
-      "最後の成功": "2026-12-12 13:24 JST",
+      "最後の成功": "2026-12-12 20:00 JST",
       "今日走ったか": true,
-      "24時間の実行": 2,
+      "24時間の実行": 3,
       "24時間の失敗": 0,
       "判定": "実行中"
     },
@@ -208,7 +195,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48947761841"
       },
       "最後の成功": "2026-12-12 16:35 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 0,
       "判定": "成功"
@@ -238,18 +225,18 @@
       "ファイル": "status-numbers.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-12 07:50 JST",
+        "時刻": "2026-12-13 07:50 JST",
         "結果": "failure",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48892640044"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49036626527"
       },
       "最後の成功": "2026-12-04 07:50 JST",
       "今日走ったか": true,
       "24時間の実行": 2,
       "24時間の失敗": 2,
       "最後の失敗": {
-        "時刻": "2026-12-12 07:50 JST",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48892640044",
+        "時刻": "2026-12-13 07:50 JST",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49036626527",
         "理由": [
           "status: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-dep",
           "status: Process completed with exit code 128."
@@ -262,12 +249,12 @@
       "ファイル": "test.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-11 20:47 JST",
+        "時刻": "2026-12-12 20:46 JST",
         "結果": "success",
         "きっかけ": "push",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48776327538"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48970409290"
       },
-      "最後の成功": "2026-12-11 20:47 JST",
+      "最後の成功": "2026-12-12 20:46 JST",
       "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 0,
@@ -304,7 +291,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48966203466"
       },
       "最後の成功": "2026-12-02 20:00 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 1,
       "最後の失敗": {
@@ -322,12 +309,12 @@
       "ファイル": "threads-post.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-12 20:00 JST",
+        "時刻": "2026-12-13 12:00 JST",
         "結果": "success",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48966222968"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49059285641"
       },
-      "最後の成功": "2026-12-12 20:00 JST",
+      "最後の成功": "2026-12-13 12:00 JST",
       "今日走ったか": true,
       "24時間の実行": 100,
       "24時間の失敗": 0,
@@ -354,18 +341,18 @@
       "ファイル": "threads-review.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-12 12:18 JST",
+        "時刻": "2026-12-13 10:58 JST",
         "結果": "failure",
         "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48924280223"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49053867649"
       },
       "最後の成功": "2026-12-03 21:32 JST",
       "今日走ったか": true,
-      "24時間の実行": 1,
-      "24時間の失敗": 1,
+      "24時間の実行": 2,
+      "24時間の失敗": 2,
       "最後の失敗": {
-        "時刻": "2026-12-12 12:18 JST",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48924280223",
+        "時刻": "2026-12-13 10:58 JST",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49053867649",
         "理由": [
           "review: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-dep",
           "review: Process completed with exit code 128."
@@ -378,19 +365,19 @@
       "ファイル": "pages-build-deployment",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-12 20:00 JST",
-        "結果": "in_progress",
+        "時刻": "2026-12-12 21:01 JST",
+        "結果": "success",
         "きっかけ": "dynamic",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48966217090"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48971728562"
       },
-      "最後の成功": "2026-12-12 16:36 JST",
-      "今日走ったか": true,
-      "24時間の実行": 12,
+      "最後の成功": "2026-12-12 21:01 JST",
+      "今日走ったか": false,
+      "24時間の実行": 11,
       "24時間の失敗": 0,
-      "判定": "実行中"
+      "判定": "成功"
     }
   ],
   "警告": [
-    "翌日ぶんの作成（threads-compose.yml）が今日失敗しています。理由：[\"compose: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/202"
+    "翌日ぶんの作成（threads-compose.yml）が今日まだ走っていません。cron-job.org の起動を確かめてください"
   ]
 }
