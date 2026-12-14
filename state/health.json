@@ -1,6 +1,6 @@
 {
   "リポジトリ": "yu-fukui/ishikawa-odekake",
-  "作成時刻": "2026-12-14 11:35 JST",
+  "作成時刻": "2026-12-14 20:01 JST",
   "今日": "2026-12-14",
   "状態": "要確認",
   "明日のキュー": {
@@ -126,14 +126,14 @@
       "ファイル": "health-snapshot.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-14 11:35 JST",
+        "時刻": "2026-12-14 20:00 JST",
         "結果": "in_progress",
-        "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49199416655"
+        "きっかけ": "workflow_run",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49270938958"
       },
-      "最後の成功": "2026-12-13 20:00 JST",
+      "最後の成功": "2026-12-14 11:35 JST",
       "今日走ったか": true,
-      "24時間の実行": 3,
+      "24時間の実行": 2,
       "24時間の失敗": 0,
       "判定": "実行中"
     },
@@ -198,14 +198,14 @@
       "ファイル": "odekake.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-13 14:54 JST",
+        "時刻": "2026-12-14 19:13 JST",
         "結果": "success",
-        "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49073916091"
+        "きっかけ": "push",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49262583394"
       },
-      "最後の成功": "2026-12-13 14:54 JST",
-      "今日走ったか": false,
-      "24時間の実行": 1,
+      "最後の成功": "2026-12-14 19:13 JST",
+      "今日走ったか": true,
+      "24時間の実行": 4,
       "24時間の失敗": 0,
       "判定": "成功"
     },
@@ -234,18 +234,18 @@
       "ファイル": "status-numbers.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-14 07:50 JST",
+        "時刻": "2026-12-14 19:14 JST",
         "結果": "failure",
-        "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49174938365"
+        "きっかけ": "schedule",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49262831164"
       },
       "最後の成功": "2026-12-04 07:50 JST",
       "今日走ったか": true,
       "24時間の実行": 2,
       "24時間の失敗": 2,
       "最後の失敗": {
-        "時刻": "2026-12-14 07:50 JST",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49174938365",
+        "時刻": "2026-12-14 19:14 JST",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49262831164",
         "理由": [
           "status: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-dep",
           "status: Process completed with exit code 128."
@@ -258,14 +258,14 @@
       "ファイル": "test.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-13 20:46 JST",
+        "時刻": "2026-12-14 19:22 JST",
         "結果": "success",
         "きっかけ": "push",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49105611963"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49264308696"
       },
-      "最後の成功": "2026-12-13 20:46 JST",
-      "今日走ったか": false,
-      "24時間の実行": 1,
+      "最後の成功": "2026-12-14 19:22 JST",
+      "今日走ったか": true,
+      "24時間の実行": 5,
       "24時間の失敗": 0,
       "最後の失敗": {
         "時刻": "2026-12-01 20:48 JST",
@@ -294,18 +294,18 @@
       "ファイル": "threads-compose.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-13 20:00 JST",
+        "時刻": "2026-12-14 20:00 JST",
         "結果": "failure",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49101320389"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49270900929"
       },
       "最後の成功": "2026-12-02 20:00 JST",
-      "今日走ったか": false,
+      "今日走ったか": true,
       "24時間の実行": 1,
       "24時間の失敗": 1,
       "最後の失敗": {
-        "時刻": "2026-12-13 20:00 JST",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49101320389",
+        "時刻": "2026-12-14 20:00 JST",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49270900929",
         "理由": [
           "compose: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-dep",
           "compose: Process completed with exit code 128."
@@ -318,15 +318,19 @@
       "ファイル": "threads-post.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-14 11:30 JST",
+        "時刻": "2026-12-14 20:00 JST",
         "結果": "success",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49198893889"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49270932618"
       },
-      "最後の成功": "2026-12-14 11:30 JST",
+      "最後の成功": "2026-12-14 20:00 JST",
       "今日走ったか": true,
       "24時間の実行": 100,
-      "24時間の失敗": 0,
+      "24時間の失敗": 2,
+      "最後の失敗": {
+        "時刻": "2026-12-14 15:10 JST",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49224934891"
+      },
       "判定": "成功"
     },
     {
@@ -374,19 +378,19 @@
       "ファイル": "pages-build-deployment",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-13 21:01 JST",
+        "時刻": "2026-12-14 19:22 JST",
         "結果": "success",
         "きっかけ": "dynamic",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49106949471"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/49264306326"
       },
-      "最後の成功": "2026-12-13 21:01 JST",
-      "今日走ったか": false,
-      "24時間の実行": 13,
+      "最後の成功": "2026-12-14 19:22 JST",
+      "今日走ったか": true,
+      "24時間の実行": 17,
       "24時間の失敗": 0,
       "判定": "成功"
     }
   ],
   "警告": [
-    "翌日ぶんの作成（threads-compose.yml）が今日まだ走っていません。cron-job.org の起動を確かめてください"
+    "翌日ぶんの作成（threads-compose.yml）が今日失敗しています。理由：[\"compose: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/202"
   ]
 }
