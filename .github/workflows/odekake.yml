@@ -57,3 +57,6 @@ jobs:
           ./scripts/commit_file.sh docs/submit "chore(odekake): 掲載の申し込みのページを更新"
           ./scripts/commit_file.sh docs/hotels.json "chore(odekake): 宿のデータを更新"
           ./scripts/commit_file.sh docs/stay "chore(odekake): 泊まるのページを更新"
+          # 有料案件（PR枠）の記事。これまでコミットされず、手で入れていた（2026-12-14）
+          if [ -d docs/pr ]; then git add -N docs/pr; fi
+          ./scripts/commit_file.sh docs/pr "chore(odekake): PR枠の記事を更新"
