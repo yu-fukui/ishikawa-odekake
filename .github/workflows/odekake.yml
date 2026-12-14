@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "neta/ネタ帳.md"
+      - "neta/PR枠.json"   # 有料案件の掲載を足したら、すぐサイトに出す（2026-12-14）
       - "scripts/おでかけ.py"
       - "scripts/おでかけ_宿.py"
       - "scripts/宿.py"
