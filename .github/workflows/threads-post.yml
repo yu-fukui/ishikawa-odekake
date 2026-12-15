@@ -60,6 +60,9 @@ jobs:
           THREADS_TOPIC: "石川"
           THREADS_TOPIC_FROM: "2026-11-24"
           THREADS_TOPIC_EVERYDAY_FROM: "2026-12-07"   # 2026-12-07 統括：2週比べて石川は「あり」が上だったので毎日付ける
+          # 2026-12-15 運用部・石川：止まっていた投稿を再開したとき、止まっていたあいだの行がまとめて出ないように、
+          # 予約時刻を120分より過ぎた行は出さずに飛ばす（state/posted.json の skipped に残す）。福井と同じ
+          THREADS_MAX_LATE_MINUTES: ${{ contains(fromJSON('["yu-fukui/threads","yu-fukui/fukui-odekake","yu-fukui/ishikawa-odekake","yu-fukui/odekake-ishikawa"]'), github.repository) && '120' || '' }}
         run: |
           args="post --limit ${LIMIT:-5}"
           if [ "${DRY_RUN}" = "true" ]; then
