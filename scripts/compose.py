@@ -577,6 +577,12 @@ def 夜の問いの指示() -> list[str]:
 
 def build_prompt(board: str, neta: str, articles: str, works: str, recent: str, target_date, needed, filled, hotel=None, hotel_hour=None, mugi=None, kifu=None, 使えない: str = "", stay=None, 予備の数: int = 0, kifu_hour=None, 問い履歴: str = "") -> str:
     def _枠の行(hour, pillar, form, aim):
+        # 金曜の今週末まとめの枠は、枠の割り当て（新店など）より今週末まとめを先にする
+        # （2026-12-17 統括：石川の 12/18 19時に新店が入り、運用部が手で直した）
+        if 今週末まとめの日(target_date) and hour == WEEKEND_HOUR:
+            pillar, form = f"今週末の{地域.県名}（まとめ）", "G（まとめ型）"
+            aim = ("金曜の夜。この土日に行ける催しを3〜5件並べる（下の「金曜 "
+                   f"{WEEKEND_HOUR}:00 は今週末の{地域.県名}」の節のとおり）。新店はこの枠に置かず、ほかの紹介枠へ")
         行 = f"- {hour}:00 ｜ 深さ: {DEPTH.get(hour, 'B')} ｜ 柱: {pillar} ｜ 型: {form} ｜ ねらい: {aim}"
         # PR の枠は、9枠ぶんの指示に埋もれて読み飛ばされることがある。
         # 枠の一覧そのものに印を出して、見落としを防ぐ（2026-09-25）。
@@ -1192,6 +1198,7 @@ def 続き物の決まり(target_date, hours: list[int]) -> list[str]:
             "- 土曜か日曜に開かれていることが、出典で確かめられるものだけ",
             "- 同じ日のほかの枠と同じ催しは入れない（出典元URLで判定）。市町をばらけさせる",
             "- 3件に満たないときは、まとめにせず、ふつうの先の予定の紹介（1件）にする",
+            f"- **金曜は {WEEKEND_HOUR}:00 に新店を置かない。** 枠の割り当てで {WEEKEND_HOUR}:00 が新店の枠でも、金曜だけは今週末まとめが先。新店はほかの紹介枠に回す（2026-12-17 統括）",
             "",
         ]
     今月 = [x for x in 特集 if target_date.month in (x.get("月") or [])]
