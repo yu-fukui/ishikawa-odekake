@@ -479,6 +479,12 @@ def 直近の問いかけ(entries: list[dict], target_date, days: int = 14) -> s
     return "\n".join(parts)
 
 
+def PRの投稿(entry: dict) -> bool:
+    """本文の最後の行が「PR」だけの投稿（有料案件・楽天など。2026-11-09 代表の PR の付け方）。"""
+    行たち = [l.strip() for l in str(entry.get("text") or "").splitlines() if l.strip()]
+    return bool(行たち) and 行たち[-1] == "PR"
+
+
 def find_filled(entries: list[dict], target_date) -> dict[int, dict]:
     prefix = target_date.isoformat()
     filled: dict[int, dict] = {}
@@ -488,7 +494,9 @@ def find_filled(entries: list[dict], target_date) -> dict[int, dict]:
             continue
         # 12:30 のような枠外の予約が 12:00 の枠を埋めたことにならないよう、
         # 分が 00 のものだけを「枠が埋まっている」とみなす
-        if scheduled[14:16] != "00":
+        # ただし有料案件の PR 投稿（本文の最後が「PR」だけの行。19:03 など）は、同じ時の枠を埋めたことにする
+        # （2026-12-18 統括：石川の 12/19 19:03 の Mitz の PR と同じ 19 時の枠に、ふつうの投稿が入っていた）
+        if scheduled[14:16] != "00" and not PRの投稿(entry):
             continue
         try:
             hour = int(scheduled[11:13])
@@ -3353,6 +3361,63 @@ def 機械のまとめ(target_date, hour: int, 名記: dict | None, 今日の出
             "note": f"機械で並べたまとめ（AI 無し・作成が止まった日の代わり。サイトのデータの会期・出典だけ）／{len(並べ)}件"}
 
 
+# 水曜・土曜 12 時の新店まとめ（2026-12-18 統括。運用部・石川が手で入れていた型にそろえる）
+新店まとめの日数 = 10      # オープンから10日以内（「おめでとう」を添えられる範囲。CLAUDE.md の決まり）
+新店まとめの重ならない日数 = 14   # 14日以内に名前を出したお店は入れない
+_新店まとめの外す = re.compile(r"プレオープン|オープン予定|予定|期間限定|リニューアル|ポップアップ|再オープン")
+_新店まとめの場所 = re.compile(r"^([^、。「」（）\s]{2,24}?)(?:の[^、。「」]{1,20}?(?:内|敷地内))?に、")
+
+
+def 新店まとめ(target_date, 全投稿: list[dict]) -> dict | None:
+    """サイトのデータ（docs/data.json）のスポットで、オープンの日が出典にあり、10日以内に開いたお店を並べる。
+    2つ未満なら None。書くのはデータにある名前・場所・日付・出典だけ。"""
+    p = Path("docs/data.json")
+    if not p.exists():
+        return None
+    try:
+        items = json.loads(p.read_text(encoding="utf-8")).get("items") or []
+    except ValueError:
+        return None
+    始め = (target_date - timedelta(days=新店まとめの重ならない日数)).isoformat()
+    最近の文 = "\n".join(str(e.get("text") or "") + "\n".join(e.get("thread") or [])
+                       for e in 全投稿 if 始め <= str(e.get("scheduled_at", ""))[:10] <= target_date.isoformat())
+    候補, 見た = [], set()
+    for it in items:
+        文 = str(it.get("text") or "")
+        if it.get("kind") != "スポット" or "オープン" not in 文 or _新店まとめの外す.search(re.sub(r"（[^）]*情報）", "", 文)):
+            continue
+        if not it.get("start") or it.get("start") != it.get("end") or not it.get("source") or not it.get("area"):
+            continue
+        try:
+            開 = date.fromisoformat(it["start"])
+        except ValueError:
+            continue
+        if not (0 <= (target_date - 開).days <= 新店まとめの日数):
+            continue
+        名 = (re.search(r"「([^」]+)」", 文) or [None, None])[1]
+        if not 名 or 名 in 見た or 名 in 最近の文:
+            continue
+        場所 = (_新店まとめの場所.search(文) or [None, None])[1] or it["area"]
+        if not 場所.startswith(it["area"][:2]):
+            場所 = it["area"]
+        見た.add(名)
+        候補.append({"名": 名, "場所": 場所, "開": 開, "url": it["source"]})
+    候補.sort(key=lambda x: x["開"], reverse=True)
+    並べ = 候補[:5]
+    if len(並べ) < 2:
+        return None
+    頭 = 地域.地域.get("見出しの頭", "")
+    番号 = "①②③④⑤"
+    本文 = "\n".join([f"{頭}この1週間ほどでオープンした店{len(並べ)}つ", "",
+                     *[f"{番号[i]} {x['名']}（{x['場所']}・{x['開'].month}/{x['開'].day}）" for i, x in enumerate(並べ)],
+                     "", "オープンおめでとうございます。", "", 検索語_おでかけ])
+    返信 = ["日付と場所は、それぞれの出典にあるものです。\n"
+            + "\n".join(f"{番号[i]} 出典元：{x['url']}" for i, x in enumerate(並べ))]
+    return {"text": 本文, "thread": 返信,
+            "note": f"新店まとめ（機械で並べた。AI 無し・サイトのデータのオープン日と出典だけ）／{len(並べ)}店・"
+                    f"オープンから{新店まとめの日数}日以内・{新店まとめの重ならない日数}日以内に出した店は外した"}
+
+
 def 予備で埋める(target_date, 空き: list[int], 記: dict, 今日の出典: set[str], existing_ids: set[str], 名記: dict | None = None) -> list[str]:
     """空いた枠を予備で埋める。15時（PR）は埋めない。使ったものは予備から消す。"""
     予備 = 予備を読む()
@@ -3629,7 +3694,21 @@ def main() -> None:
     _手入れの曜日 = _使う.get("手入れの12時の曜日") or ([5] if _使う.get("土曜12時は手入れのまとめ", False) else [])
     if target_date.weekday() in _手入れの曜日:
         if any(h == 12 for h, *_ in needed):
-            print(f"{target_date} は{'月火水木金土日'[target_date.weekday()]}曜なので、12:00 は運用部が手で入れる枠です（作らない）。")
+            # 2026-12-18 統括：この枠に新店まとめが入っていなかった。サイトのデータから AI を使わずに並べる。
+            # 並べられない（新店が2つ未満）ときは、今までどおり運用部が手で入れる枠として空けておく
+            まとめ = 新店まとめ(target_date, 全投稿)
+            if まとめ:
+                item = {"id": new_id(12, existing_ids), "text": まとめ["text"],
+                        "scheduled_at": f"{target_date.isoformat()}T12:00:00+09:00",
+                        "thread": まとめ["thread"], "note": まとめ["note"]}
+                existing_ids.add(item["id"])
+                print(f"12:00 は新店まとめを機械で並べました（{まとめ['note']}）\n{item['text']}")
+                if not dry_run:
+                    with QUEUE_PATH.open("a", encoding="utf-8") as handle:
+                        handle.write(json.dumps(item, ensure_ascii=False) + "\n")
+            else:
+                print(f"::warning::{target_date} は{'月火水木金土日'[target_date.weekday()]}曜の新店まとめの日ですが、"
+                      "並べられる新店が2つ未満でした。12:00 は運用部が手で入れてください。")
         needed = [slot for slot in needed if slot[0] != 12]
         if not needed:
             print("作れる枠がありません。何もしません。")
