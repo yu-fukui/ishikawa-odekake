@@ -2730,6 +2730,7 @@ def 名の記録(投稿たち: list[dict], target_date) -> dict[str, tuple[str, 
     記.店名 = set()
     記.季節 = {}   # 名前 → 直近に季節ものとして出した (日付, 時, 本文と返信)。対象日より前の31日
     記.施設 = {}   # 施設名 → 直近にその施設の催し・紹介を出した (日付, 時)。前後14日
+    記.まとめの名 = {}   # ①②と並べた行の名前 → 直近の (日付, 時)。前後7日（2026-12-19 統括：今週末まとめの催しを翌々日に単独で出した）
     for e in 投稿たち:
         at = str(e.get("scheduled_at", ""))
         d = at[:10]
@@ -2762,6 +2763,13 @@ def 名の記録(投稿たち: list[dict], target_date) -> dict[str, tuple[str, 
                 記.文.setdefault(n, str(e.get("text") or "") + "\n" + "\n".join(str(t) for t in (e.get("thread") or [])))
                 if 新店 and n in next((l for l in str(e.get("text") or "").splitlines() if l.strip()), ""):
                     記.店名.add(n)
+        # ①②と並べた行の名前（「」が無いので名前たちでは拾えない）も、単独の紹介を7日止めるために残す
+        if abs(差) <= 同じ名を空ける日数:
+            for 行 in str(e.get("text") or "").splitlines():
+                m = _行の名.match(行)
+                if m and len(n := m.group(1).strip()) >= 3:
+                    if n not in 記.まとめの名 or abs(_日差(d, target_date)) < abs(_日差(記.まとめの名[n][0], target_date)):
+                        記.まとめの名[n] = (d, 時)
         if 差 > 店を空ける日数:
             continue   # 15〜31日前は新店の回数を数えるだけ
         催し = 催しの投稿(e)
@@ -2884,6 +2892,25 @@ def まとめの数と返信をそろえる(text: str, thread: list[str]) -> tup
     return text, 出
 
 
+def _名をならす(n: str) -> str:
+    return re.sub(r"[\s・･･.\-ー－〜~]", "", n)
+
+
+def まとめの名と同じ(n: str, まとめの名: str) -> bool:
+    """並べた行の名前（「香林坊ツリー・ファンタジー」）と、紹介の名前（「香林坊地区ツリーファンタジー」）が同じものか。
+    中黒・空白をならし、どちらかが含むか、短いほうの字が長いほうに順に全部あり長さが4分の3以上なら同じとみる。"""
+    a, b = _名をならす(n), _名をならす(まとめの名)
+    if len(a) < 3 or len(b) < 3:
+        return False
+    if a in b or b in a:
+        return min(len(a), len(b)) >= 4
+    短, 長 = (a, b) if len(a) <= len(b) else (b, a)
+    if len(短) < 6 or len(短) / len(長) < 0.75:
+        return False
+    it = iter(長)
+    return all(c in it for c in 短)
+
+
 def 名で止める理由(e: dict, 名記: dict) -> str | None:
     if not 同じ名を見る:
         return None
@@ -2912,6 +2939,14 @@ def 名で止める理由(e: dict, 名記: dict) -> str | None:
                 continue
             d, 時 = 名記[n]
             return f"「{n}」を {d} {時}:00 にも入れている（同じお店・施設は前後{店を空ける日数}日、催しは{同じ名を空ける日数}日あける）"
+    # ①②と並べたまとめに入れた催し・店を、7日のうちに単独で紹介しない（2026-12-19 統括：石川 12/18 の今週末まとめの
+    # 「香林坊ツリー・ファンタジー」を、12/20 19時に「香林坊地区ツリーファンタジー」として入れていた）。まとめどうしは 並べる投稿から外す で見る
+    if not 並べる投稿か(str(e.get("text") or "")):
+        まとめ記 = getattr(名記, "まとめの名", None) or {}
+        for n in sorted(名前たち(e)):
+            for m, (d, 時) in まとめ記.items():
+                if まとめの名と同じ(n, m):
+                    return f"「{n}」を {d} {時}:00 のまとめ（「{m}」）に入れている（同じ催し・お店は{同じ名を空ける日数}日あける）"
     # 施設そのものの紹介は、その施設の催し（「東山動植物園 もみじ狩り」）から14日あける（2026-11-24 運用部・ぎふあいち）。催しどうしは止めない
     施設記 = getattr(名記, "施設", None) or {}
     対象日 = getattr(名記, "対象日", None)
