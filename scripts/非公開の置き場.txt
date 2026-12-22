@@ -4,6 +4,7 @@ insights/アクセス
 insights/利用者層
 insights/状況
 insights/問いかけの記録.md
+insights/投稿の数字.jsonl
 insights/アフィリのクリック.jsonl
 insights/アフィリの成績.md
 insights/アフィリの学び.json
