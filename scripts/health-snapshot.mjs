@@ -134,14 +134,16 @@ function tomorrowQueue() {
     // 水曜12時も手入れ（今週オープンした店。2026-11-23 運用部・石川）。曜日は 使う.手入れの12時の曜日（0=月〜6=日）
     const 曜日 = 使う["手入れの12時の曜日"] || (使う["土曜12時は手入れのまとめ"] ? [5] : []);
     if (曜日.includes((new Date(`${tomorrow}T00:00:00Z`).getUTCDay() + 6) % 7)) {
-      土曜まとめ = times.includes("12:00") ? "入っている" : "まだ入っていない（運用部が手で入れる枠）";
+      // 2026-12-18 から作成が新店まとめを並べる。並べられない日（新店が2つ未満）は空くので、運用部が手で入れる
+      土曜まとめ = times.includes("12:00") ? "入っている" : "まだ入っていない（作成が新店まとめを並べられなかった。運用部が手で入れる枠）";
     }
   } catch {}
   return {
     対象日: tomorrow,
     本数: items.length,
     予定本数: EXPECTED || null,
-    足りない: EXPECTED ? Math.max(0, EXPECTED - items.length) : null,
+    // 手入れの12時が空いているときは、予定の本数が足りていても「足りない」に1と出す（2026-12-22 運用部・石川：12/23 の空きを見落としかけた）
+    足りない: EXPECTED ? Math.max(土曜まとめ?.startsWith("まだ") ? 1 : 0, EXPECTED - items.length) : null,
     時刻: times,
     ...(土曜まとめ ? { 土曜12時のまとめ: 土曜まとめ } : {}),
     同じ時刻が2本以上: [...new Set(times.filter((t, i) => times.indexOf(t) !== i))],
@@ -180,6 +182,8 @@ if (SKIP_API) {
       if (毎日[w.ファイル] && w.今日走ったか !== true) 警告.push(`${毎日[w.ファイル]}（${w.ファイル}）が今日まだ走っていません。cron-job.org の起動を確かめてください`);
       if (w.ファイル === "threads-post.yml" && (w["24時間の実行"] ?? 0) === 0) 警告.push("予約投稿（threads-post.yml）が24時間走っていません。cron-job.org の起動を確かめてください");
     }
+    const 十二時 = snapshot.明日のキュー?.土曜12時のまとめ;
+    if (十二時?.startsWith("まだ")) 警告.push(`明日（${snapshot.明日のキュー.対象日}）12:00 の新店まとめ（手入れの枠）がまだ入っていません。作成が並べられなかった日です。運用部が手で入れてください`);
     if (警告.length) {
       snapshot.状態 = "要確認";
       snapshot.警告 = 警告;
