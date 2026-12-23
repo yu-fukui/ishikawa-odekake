@@ -2918,9 +2918,33 @@ def まとめの名と同じ(n: str, まとめの名: str) -> bool:
     return all(c in it for c in 短)
 
 
+def 次の新店まとめの名(target_date, 全投稿: list[dict]) -> dict[str, str]:
+    """この先3日のうちの新店まとめの日（使う.手入れの12時の曜日）に並ぶはずのお店の名前 → その日。
+    まとめの前に同じ店を単独で出すと、まとめから外れて店が足りなくなるので、単独の紹介に使わない
+    （2026-12-23 運用部・石川：12/24 19時に FIT PLACE24 を単独で入れ、12/26 のまとめが1店になりかけた）。"""
+    使う = 地域.地域.get("使う", {})
+    曜日 = 使う.get("手入れの12時の曜日") or ([5] if 使う.get("土曜12時は手入れのまとめ", False) else [])
+    出 = {}
+    for i in range(1, 4):
+        日 = target_date + timedelta(days=i)
+        if 日.weekday() not in 曜日:
+            continue
+        まとめ = 新店まとめ(日, 全投稿)
+        for 行 in (まとめ or {}).get("text", "").splitlines():
+            m = re.match(r"^[①②③④⑤]\s*(.+?)（", 行)
+            if m:
+                出.setdefault(m.group(1).strip(), 日.isoformat())
+    return 出
+
+
 def 名で止める理由(e: dict, 名記: dict) -> str | None:
     if not 同じ名を見る:
         return None
+    # この先の新店まとめに並ぶ店は、その前に単独で紹介しない（まとめそのものは 並べる投稿か で外す）
+    if not 並べる投稿か(str(e.get("text") or "")):
+        for m, 日 in (getattr(名記, "まとめ予定", None) or {}).items():
+            if any(まとめの名と同じ(n, m) for n in 名前たち(e)) or m in str(e.get("text") or ""):
+                return f"「{m}」は {日} 12:00 の新店まとめに並ぶので、その前に単独では出さない"
     # 読む人への問いかけ（1行目が問い）は紹介ではないので、名前の重なりでは止めない。同じ問いは指示で14日くり返さない
     # （2026-10-29 運用部・石川：問いの言葉「冬の合図」が名前と見なされて 14:00 が落ち、予備が入った）
     if re.search(r"[？?]", next((l for l in (e.get("text") or "").splitlines() if l.strip()), "")):
@@ -3683,6 +3707,7 @@ def main() -> None:
     existing_ids = set(全部)
     記 = 出典の記録(全投稿, target_date)
     名記 = 名の記録(全投稿, target_date)
+    名記.まとめ予定 = 次の新店まとめの名(target_date, 全投稿)
 
     filled = find_filled(entries, target_date)
     needed = [slot for slot in SLOTS if slot[0] not in filled]
