@@ -2877,7 +2877,7 @@ def 二回目の重なり(e: dict, 一回目: str) -> float | None:
     return len(今 & _三文字(一回目)) / len(今)
 
 
-def まとめの数と返信をそろえる(text: str, thread: list[str]) -> tuple[str, list[str]]:
+def まとめの数と返信をそろえる(text: str, thread: list[str], 外した行: list[str] | None = None) -> tuple[str, list[str]]:
     """①②と並べるまとめで行を外したあと、見出しの「◯選」「◯つ」を残った行の数に直し、返信は本文に残った名前の分だけにする
     （2026-11-05 運用部・石川：今週末の石川が「3選」なのに2件で、返信の2件とも違う催しだった）。"""
     行 = [l for l in text.splitlines() if _番号の行.match(l)]
@@ -2887,6 +2887,7 @@ def まとめの数と返信をそろえる(text: str, thread: list[str]) -> tup
         頭 = re.sub(r"\d+(選|つ|件)", lambda m: f"{n}{m.group(1)}", 頭, count=1)
         text = 頭 + ("\n" + 残り[0] if 残り else "")
     本文の名 = [m.group(1).strip() for l in 行 if (m := _行の名.match(l))]
+    外した名 = [m.group(1).strip() for l in (外した行 or []) if (m := _行の名.match(l))]
     出 = []
     for t in thread or []:
         m = _見出しの名.match(str(t).strip())
@@ -2894,7 +2895,11 @@ def まとめの数と返信をそろえる(text: str, thread: list[str]) -> tup
             出.append(t)   # 一覧ページへのリンクなど、見出しの無い返信はそのまま
             continue
         名 = _終わりのかっこ.sub("", m.group(1).strip())
-        if any(len(x) >= 2 and (x in 名 or 名 in x) for x in 本文の名):
+        if any(len(x) >= 2 and (x in 名 or 名 in x) or まとめの名と同じ(名, x) for x in 本文の名):
+            出.append(t)
+        elif 外した名 and not any(len(x) >= 2 and (x in 名 or 名 in x) or まとめの名と同じ(名, x) for x in 外した名):
+            # 外した行のものとわからない返信は残す。見出しの書き方が本文の行と違うと、残した行の出典まで消えていた
+            # （2026-12-24 運用部・石川：12/25 6:00 の②ホテル日航金沢の出典が返信から消えた）
             出.append(t)
     return text, 出
 
@@ -3445,8 +3450,16 @@ def 新店まとめ(target_date, 全投稿: list[dict]) -> dict | None:
     except ValueError:
         return None
     始め = (target_date - timedelta(days=新店まとめの重ならない日数)).isoformat()
+    # queue の履歴から戻した投稿のうち、出る前に queue から消したもの（今の queue にも投稿済みにも無い）は数えない
+    # （2026-12-24 運用部・石川：12/24 19時の FIT PLACE24 を消したのに、履歴に残っていて 12/26 のまとめから外れた）
+    try:
+        出た = set((json.loads(Path("state/posted.json").read_text(encoding="utf-8")).get("posted") or {}))
+    except (OSError, ValueError):
+        出た = None
+    今の = {str(e.get("id")) for e in parse_entries(read_queue_lines()) if e.get("id")} if 出た is not None else set()
     最近の文 = "\n".join(str(e.get("text") or "") + "\n".join(e.get("thread") or [])
-                       for e in 全投稿 if 始め <= str(e.get("scheduled_at", ""))[:10] <= target_date.isoformat())
+                       for e in 全投稿 if 始め <= str(e.get("scheduled_at", ""))[:10] <= target_date.isoformat()
+                       and (出た is None or not e.get("id") or str(e["id"]) in 出た or str(e["id"]) in 今の))
     候補, 見た = [], set()
     for it in items:
         文 = str(it.get("text") or "")
@@ -4270,7 +4283,7 @@ def main() -> None:
                 for n, 行 in 外した行:
                     print(f"::warning::{hour}:00 のまとめから「{n}」の行を外しました（{名記[n][0]} {名記[n][1]}:00 に出したばかり）：{行[:40]}")
                 if 外した行:
-                    text, thread = まとめの数と返信をそろえる(text, thread)
+                    text, thread = まとめの数と返信をそろえる(text, thread, [行 for _, 行 in 外した行])
             重なり = source_urls(text, thread) & set(出典の枠)
             if 重なり:
                 # 重なった枠だけを落とす。ここで fail すると、その日の10本が
