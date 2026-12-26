@@ -3853,6 +3853,18 @@ def main() -> None:
             print("作れる枠がありません。何もしません。")
             return
 
+    # 夜おそくの見回り（spare-fill.yml。SPARE_ONLY_IF_SHORT=1）：手書きが 使う.手書きの最低本数 に足りない夜だけ、空いた枠を予備で埋める
+    # （2026-12-27 運用部・石川「セッションが止まって手書きが入らなかった夜は、予備から埋まる形で」。足りている夜は予備を減らさない）
+    if 予備だけ and os.environ.get("SPARE_ONLY_IF_SHORT", "").strip() == "1":
+        _機械 = re.compile(r"予備から|宿まとめ|機械で並べた|AI なしで機械|AI 無し")
+        _手書き = sum(1 for e in entries if str(e.get("scheduled_at", "")).startswith(target_date.isoformat())
+                    and not _機械.search(str(e.get("note") or "")))
+        _最低 = int(_使う.get("手書きの最低本数", 1))
+        if _手書き >= _最低:
+            print(f"{target_date} の手書きは {_手書き} 本（最低 {_最低} 本）あるので、予備では埋めません。")
+            return
+        print(f"{target_date} の手書きが {_手書き} 本（最低 {_最低} 本）なので、空いた枠を予備で埋めます。")
+
     if 予備だけ or AIなし:
         # compose が失敗したとき（残高切れなど）に、空いた枠を予備で埋める。API は使わない。
         # 作成はAIなし の県も、この道で作る（作る枠と予備で埋めるかは region.json の 使う）

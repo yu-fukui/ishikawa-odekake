@@ -1,0 +1,53 @@
+name: 手書きが足りない夜を予備で埋める
+
+# 夜 23:40 ごろ（予約投稿の 23:4x の回のあと）に、明日の手書きが region.json の 使う.手書きの最低本数 に足りなければ、
+# 空いた枠を予備で埋める（AI は使わない）。足りている夜は何もしない（2026-12-27 運用部・石川）
+on:
+  workflow_run:
+    workflows: ["Threads 予約投稿"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: threads-post
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.workflow_run.created_at, 'T14:4') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 足りなければ予備で埋める
+        env:
+          USE_SPARE: "1"
+          SPARE_ONLY_IF_SHORT: "1"
+        run: python scripts/compose.py
+      - name: キューの形式を検証する
+        id: validate
+        env:
+          PYTHONPATH: src
+        run: python -m threads_bot validate
+      - name: キューをコミットする
+        if: ${{ steps.validate.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts/queue.jsonl
+          [ -f posts/予備.jsonl ] && git add posts/予備.jsonl
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "chore(queue): 手書きが足りない夜を予備で埋める"
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push; then exit 0; fi
+            sleep $((2 ** i))
+          done
+          exit 1
