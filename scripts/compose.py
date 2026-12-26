@@ -3203,6 +3203,8 @@ def 予備の決まり(数: int, target_date) -> list[str]:
         "- 形はふつうの紹介枠と同じ。THREAD に一言と「出典元：URL」",
         f"- **UNTIL: の行に、いつまで使えるかを書く。** 会期の最終日（YYYY-MM-DD）か「常設」。{target_date.isoformat()} から30日以上先であること",
         "- 今日の10本や直近の投稿と同じ出来事は選ばない",
+        # 県ごとの注文（region.json の 予備の注文。石川：年末年始に休まない店・施設。2026-12-27 運用部・石川）
+        *[f"- **{x}**" for x in 地域.地域.get("予備の注文", [])],
         *([f"- **次の施設・催しはもう予備にあるので選ばない**（同じものは機械で外します）：{'、'.join(sorted(_既に)[:30])}"] if (_既に := 予備にある名()) else []),
         "",
         "@@@POST", "HOUR: 0", "UNTIL: 常設", "NOTE: 予備／使ったネタ", "TEXT:", "（本文）", "THREAD:", "（一言と出典元：URL）", "@@@END",
@@ -3744,8 +3746,11 @@ def main() -> None:
     # 福井は API のクレジットを補充しないので「AI なし」に。石川は運用部・石川と決めた日から）。
     # 作る枠は 使う.AIなしの枠（既定は 6時・金曜の今週末まとめ・22時のふるさと納税）。
     # 残りを予備で埋めるかは 使う.AIなしで予備で埋める（既定 true。手書きで埋める福井は false）
+    # 使う.作成はAIなし に日付（"2026-12-30"）を書くと、その日の分から AI なしにする（石川：12/30 分から。2026-12-27 運用部・石川）
     _使う = 地域.地域.get("使う", {})
-    AIなし = bool(_使う.get("作成はAIなし", False)) and not 予備だけ
+    _AIなし = _使う.get("作成はAIなし", False)
+    _対象日の文字 = os.environ.get("TARGET_DATE", "").strip() or (datetime.now(JST) + timedelta(days=1)).date().isoformat()
+    AIなし = (_AIなし is True or (isinstance(_AIなし, str) and _対象日の文字 >= _AIなし)) and not 予備だけ
     if AIなし:
         print("region.json の 使う.作成はAIなし により、AI を使わずに作ります。")
     if not api_key and not 予備だけ and not AIなし:
@@ -3986,7 +3991,11 @@ def main() -> None:
             hotel = None
             mugi = None
 
-    予備の数 = 0 if os.environ.get("ONLY_HOURS", "").strip() else max(0, min(5, 予備の目標 - len(予備を読む())))
+    # 1回に作る予備の数と、ためる目標は region.json の 予備を一度に作る数・予備の目標 で変えられる
+    # （石川：AI なしに切りかえる前の2回で 8本ずつためる。2026-12-27 運用部・石川）
+    _一度 = int(地域.地域.get("予備を一度に作る数", 5))
+    _目標 = int(地域.地域.get("予備の目標", 予備の目標))
+    予備の数 = 0 if os.environ.get("ONLY_HOURS", "").strip() else max(0, min(_一度, _目標 - len(予備を読む())))
     if 予備の数:
         print(f"予備を {予備の数} 本あわせて作ります（いま {len(予備を読む())} 本）")
 

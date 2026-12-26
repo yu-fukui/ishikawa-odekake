@@ -127,6 +127,9 @@ function tomorrowQueue() {
     };
   });
   const times = items.map((x) => x.時刻);
+  // 機械で入れたもの（予備・宿まとめ・機械のまとめ・AI なしのふるさと納税）をのぞいた本数（2026-12-27 運用部・石川「手書きが4本未満なら警告」）
+  const 機械 = /予備から|宿まとめ|機械で並べた|AI なしで機械|AI 無し/;
+  const 手書き = posts.filter((p) => !機械.test(String(p.note || ""))).length;
   // 毎週土曜12時は運用部が手で入れるまとめの枠（作成は作らない。2026-10-24）。入れ忘れに気づけるように
   let 土曜まとめ = null;
   try {
@@ -141,6 +144,7 @@ function tomorrowQueue() {
   return {
     対象日: tomorrow,
     本数: items.length,
+    手書きの本数: 手書き,
     予定本数: EXPECTED || null,
     // 手入れの12時が空いているときは、予定の本数が足りていても「足りない」に1と出す（2026-12-22 運用部・石川：12/23 の空きを見落としかけた）
     足りない: EXPECTED ? Math.max(土曜まとめ?.startsWith("まだ") ? 1 : 0, EXPECTED - items.length) : null,
@@ -174,6 +178,23 @@ if (SKIP_API) {
     // 毎日走るはずのもの（2026-10-08：情報集めの起動を cron-job.org だけにしたので、止まった日に気づけるように）
     const 毎日 = { "neta-collect.yml": "朝の情報集め", "threads-compose.yml": "翌日ぶんの作成" };
     const 警告 = [];
+    // 翌日ぶんの作成を手動だけにしている県（福井。2026-12-08 代表「B」・12-25 代表「手書きを続ける」）と、
+    // 「AI なし」の県（福井・石川。2026-12-26 統括。使う.作成はAIなし は true か、切りかえる日 "YYYY-MM-DD"）は、
+    // 翌日のキューの手書き（機械で入れたものをのぞく）が 使う.手書きの最低本数 より少ないときに出す
+    let 使う = {};
+    try { 使う = JSON.parse(fs.readFileSync("region.json", "utf8")).使う || {}; } catch {}
+    const 明日の日 = snapshot.明日のキュー?.対象日 || "";
+    const AIなし = 使う["作成はAIなし"] === true || (typeof 使う["作成はAIなし"] === "string" && 明日の日 >= 使う["作成はAIなし"]);
+    // 作成を手動だけにしていて「AI なし」でも走らせていない県だけ、作成の失敗・まだ走っていないを出さない
+    if (使う["作成は手動だけ"] && !使う["作成はAIなし"]) delete 毎日["threads-compose.yml"];
+    if (使う["作成は手動だけ"] || AIなし) {
+      const 最低 = Number(使う["手書きの最低本数"] || 1);
+      const 時 = Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo", hour: "numeric", hour12: false }));
+      const 本数 = snapshot.明日のキュー?.手書きの本数;
+      if (時 >= 22 && typeof 本数 === "number" && 本数 < 最低) {
+        警告.push(`明日（${明日の日}）の手書きの投稿が ${本数} 本です（${最低} 本より少ない）。手書きの投稿を入れてください`);  // 手書きは毎晩20時45分ごろに入るので、22時より前は見ない（2026-12-26 統括）
+      }
+    }
     for (const w of snapshot.ワークフロー) {
       if (毎日[w.ファイル] && w.今日走ったか === true && w.判定 === "失敗") 警告.push(`${毎日[w.ファイル]}（${w.ファイル}）が今日失敗しています。${w.最後の失敗?.理由 ? "理由：" + JSON.stringify(w.最後の失敗.理由).slice(0, 200) : "Actions のログを確かめてください"}`);
       // 情報集めは月・木だけ（2026-10-08 代表、10-28「週3にして」、11-07「週2回に」）。ほかの曜日は「まだ走っていない」を出さない（2026-10-24 運用部・石川）

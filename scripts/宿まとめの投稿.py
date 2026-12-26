@@ -348,7 +348,9 @@ def main() -> None:
     日 = 対象日()
     型 = 宿.十五時の型(日)
     # region.json の 使う.作成はAIなし の県（2026-12-26 統括）も、「催し × 宿」（AI で書く）の代わりに宿◯選を出す
-    if 型 == "催し" and (os.environ.get("ROUNDUP_FALLBACK") == "1" or 地域.地域.get("使う", {}).get("作成はAIなし", False)):
+    _AIなし = 地域.地域.get("使う", {}).get("作成はAIなし", False)
+    _AIなし = _AIなし is True or (isinstance(_AIなし, str) and 日.isoformat() >= _AIなし)
+    if 型 == "催し" and (os.environ.get("ROUNDUP_FALLBACK") == "1" or _AIなし):
         # 作成（AI）が使えない日（使用量の上限など）は、「催し × 宿」の代わりに AI を使わない宿◯選を出す（2026-11-23）
         print(f"{日} は「催し × 宿」の日ですが、作成が使えないので宿◯選を出します。")
         型 = "まとめ"
