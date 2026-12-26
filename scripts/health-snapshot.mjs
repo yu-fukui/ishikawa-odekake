@@ -179,6 +179,9 @@ if (SKIP_API) {
       // 情報集めは月・木だけ（2026-10-08 代表、10-28「週3にして」、11-07「週2回に」）。ほかの曜日は「まだ走っていない」を出さない（2026-10-24 運用部・石川）
       const 集める日 = [1, 4].includes(new Date(`${today}T00:00:00Z`).getUTCDay());
       if (w.ファイル === "neta-collect.yml" && !集める日) continue;
+      // 翌日ぶんの作成は20時。それより前（夜中・朝の health）は「まだ走っていない」が当たり前なので出さない（2026-12-27）
+      const 今の時 = Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo", hour: "numeric", hour12: false }));
+      if (w.ファイル === "threads-compose.yml" && 今の時 < 21) continue;
       if (毎日[w.ファイル] && w.今日走ったか !== true) 警告.push(`${毎日[w.ファイル]}（${w.ファイル}）が今日まだ走っていません。cron-job.org の起動を確かめてください`);
       if (w.ファイル === "threads-post.yml" && (w["24時間の実行"] ?? 0) === 0) 警告.push("予約投稿（threads-post.yml）が24時間走っていません。cron-job.org の起動を確かめてください");
     }
