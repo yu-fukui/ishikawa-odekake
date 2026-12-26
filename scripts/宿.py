@@ -20,6 +20,7 @@ import json
 import os
 import re
 import urllib.error
+import time
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -79,11 +80,18 @@ def 読む() -> list[dict]:
         print("::warning::宿のリスト（neta/宿.jsonl）がまだありません。今日は宿の紹介をしません。")
         return []
     else:
-        try:
-            req = urllib.request.Request(宿のURL, headers={"User-Agent": "compose"})
-            with urllib.request.urlopen(req, timeout=30) as res:
-                text = res.read().decode("utf-8")
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        # raw.githubusercontent.com が 503（Backend.max_conn reached）を返すことがあるので、間をあけて3回まで試す（2026-12-27 福井の15時が空いた）
+        text, exc = None, None
+        for 回 in range(3):
+            try:
+                req = urllib.request.Request(宿のURL, headers={"User-Agent": "compose"})
+                with urllib.request.urlopen(req, timeout=30) as res:
+                    text = res.read().decode("utf-8")
+                break
+            except (urllib.error.URLError, TimeoutError, OSError) as e:
+                exc = e
+                time.sleep(5 * (回 + 1))
+        if text is None:
             print(f"::warning::宿のリストを読めませんでした（{exc}）。今日は宿の紹介をしません。")
             return []
     out = []
