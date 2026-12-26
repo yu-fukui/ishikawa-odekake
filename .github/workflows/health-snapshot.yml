@@ -30,7 +30,14 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     steps:
+      # キューの検査が過去の投稿を git の履歴から戻すので、履歴ごと取る
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # 今日から先のキューを、作成と同じ決まりで見る（AI なし。結果は health.json の 警告 に入る。2026-12-26 統括）
+      - name: キューの検査
+        continue-on-error: true
+        run: python3 scripts/キューの検査.py --all --json state/キューの検査.json
       - uses: actions/setup-node@v4
         with:
           node-version: "20"

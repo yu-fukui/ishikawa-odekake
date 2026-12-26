@@ -189,6 +189,11 @@ if (SKIP_API) {
     // 翌日ぶんの作成（20時）が今日まだ走っていないうちは、空いていて当たり前なので出さない（2026-12-25 朝 3時に早すぎる警告が出た）
     const 作成済み = snapshot.ワークフロー.some((w) => w.ファイル === "threads-compose.yml" && w.今日走ったか === true);
     if (十二時?.startsWith("まだ") && 作成済み) 警告.push(`明日（${snapshot.明日のキュー.対象日}）12:00 の新店まとめ（手入れの枠）がまだ入っていません。作成が並べられなかった日です。運用部が手で入れてください`);
+    // キューの検査（scripts/キューの検査.py。health-snapshot.yml で先に走らせる。2026-12-26 統括）
+    try {
+      const 検査 = JSON.parse(fs.readFileSync("state/キューの検査.json", "utf8"));
+      for (const r of 検査.引っかかり || []) 警告.push(`キューの検査：${String(r.scheduled_at).slice(0, 16).replace("T", " ")}（${r.id}）${r.先頭} … ${r.理由}`);
+    } catch {}
     if (警告.length) {
       snapshot.状態 = "要確認";
       snapshot.警告 = 警告;

@@ -1,0 +1,33 @@
+name: キューの検査
+
+# 手書きの投稿が push されたとき、作成と同じ決まり（7日・14日・3日のあけ方、PR 枠と重ねない、
+# 新店まとめの前に単独で出さない、出典の重なり）で引っかかりを探す（AI なし。2026-12-26 統括）。
+# 引っかかっても失敗にはしない（警告だけ）。結果はこの実行の Summary と、health.json の 警告 に出る
+on:
+  push:
+    branches: [main]
+    paths: ["posts/queue.jsonl"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: queue-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # 過去の投稿を git の履歴から戻して見るので、履歴ごと取る
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 増えた・変わった投稿を見る
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: python scripts/キューの検査.py ${{ github.event_name == 'workflow_dispatch' && '--all' || '' }}
