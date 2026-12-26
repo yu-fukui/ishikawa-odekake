@@ -3691,10 +3691,64 @@ def new_id(hour: int, existing: set[str]) -> str:
             return candidate
 
 
+def 寄付の材料(target_date, 全投稿: list[dict]) -> dict | None:
+    """22:00 のふるさと納税の枠の材料（切り口と返礼品）。AI の道と AI なしの道で同じものを使う。立たなければ None。"""
+    品たち = ふるさと納税.読む()
+    # 直近14日のふるさと納税の枠（本文と返信）に出した品は避け、題材も指示で外させる（2026-11-04 運用部・福井）
+    _始め = (target_date - timedelta(days=14)).isoformat()
+    直近の寄付 = [e for e in 全投稿 if _始め <= str(e.get("scheduled_at", ""))[:10] < target_date.isoformat()
+                 and str(e.get("scheduled_at", ""))[11:13] == f"{KIFU_HOUR:02d}"]
+    _文 = "\n".join("\n".join([str(e.get("text") or ""), *[str(t) for t in (e.get("thread") or [])]]) for e in 直近の寄付)
+    避ける品 = {ふるさと納税.見せる名(p) for p in 品たち if ふるさと納税.見せる名(p) in _文} if 品たち else set()
+    # 直近14日に使った切り口（note の「切り口：◯◯」か、本文にある切り口の問い）→ 何日前
+    避ける切り口: dict[str, int] = {}
+    for e in 直近の寄付:
+        _何日前 = (target_date - datetime.strptime(str(e.get("scheduled_at"))[:10], "%Y-%m-%d").date()).days
+        _本 = "\n".join([str(e.get("note") or ""), str(e.get("text") or "")])
+        for き in ふるさと納税.切り口たち:
+            問 = str(き.get("問い") or き.get("名"))
+            # note の書き方は AI によって「切り口：◯◯」「切り口は◯◯です」とゆれる（2026-11-13 運用部・石川：
+            # 「切り口は石川の雌のカニです」を読めず、翌日も同じ切り口になった）。機械で付ける「切り口：」も見る
+            if re.search(rf"切り口\s*(?:[：:]|は)\s*{re.escape(問)}", _本) or (き.get("フック") and str(き["フック"])[:20] in _本):
+                避ける切り口[問] = min(_何日前, 避ける切り口.get(問, 999))
+    まとめ = ふるさと納税.今日のまとめ(target_date, 品たち, いくつ=3, 避ける=避ける品, 避ける切り口=避ける切り口) if 品たち else None
+    if まとめ:
+        kifu = {
+            "name": まとめ["切り口"]["問い"],
+            "フック": まとめ["切り口"].get("フック", ""),
+            "件数": len(まとめ["品"]),
+            "一覧": ふるさと納税.一覧の行(まとめ),
+            "raw": まとめ,
+            "直近": [f"{str(e.get('scheduled_at'))[:10]}：{(e.get('text') or '').splitlines()[0][:60]}" for e in sorted(直近の寄付, key=lambda x: str(x.get("scheduled_at")))],
+        }
+        print(f"ふるさと納税の枠: {KIFU_HOUR}:00 ｜ {kifu['name']}（{kifu['件数']} 件）")
+        return kifu
+    print(f"::warning::ふるさと納税で立つ切り口がありません。{KIFU_HOUR}:00 はふつうの紹介にします。")
+    return None
+
+
+def 機械の寄付(kifu: dict) -> dict:
+    """AI を使わない 22:00 のふるさと納税の投稿。話題は切り口の「フック」（人が公式で確かめた一文）だけで書く。
+    返礼品の一覧・リンク・控除の注意は AI の道と同じ組み立て（2026-12-26 統括「compose に AI なしの道」）。"""
+    フック = str(kifu.get("フック") or "").strip()
+    紹介 = "\n\n".join(x for x in (f"{kifu['name']}。", フック, "ふるさと納税の返礼品でも選べます。") if x)
+    return {"text": 本文にPR(寄付の本文(kifu["raw"], 紹介)),
+            "thread": 寄付の返信(kifu["raw"]),
+            "note": f"切り口：{kifu['name']}／ふるさと納税PR（AI なしで機械で組み立て）"}
+
+
 def main() -> None:
     api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     予備だけ = os.environ.get("USE_SPARE", "").strip() == "1"
-    if not api_key and not 予備だけ:
+    # region.json の 使う.作成はAIなし が true の県は、AI を呼ばずに機械で作れる枠だけを作る（2026-12-26 統括：
+    # 福井は API のクレジットを補充しないので「AI なし」に。石川は運用部・石川と決めた日から）。
+    # 作る枠は 使う.AIなしの枠（既定は 6時・金曜の今週末まとめ・22時のふるさと納税）。
+    # 残りを予備で埋めるかは 使う.AIなしで予備で埋める（既定 true。手書きで埋める福井は false）
+    _使う = 地域.地域.get("使う", {})
+    AIなし = bool(_使う.get("作成はAIなし", False)) and not 予備だけ
+    if AIなし:
+        print("region.json の 使う.作成はAIなし により、AI を使わずに作ります。")
+    if not api_key and not 予備だけ and not AIなし:
         fail("ANTHROPIC_API_KEY が未設定です。リポジトリの Secrets に登録してください。")
 
     dry_run = os.environ.get("DRY_RUN", "").lower() == "true"
@@ -3794,15 +3848,30 @@ def main() -> None:
             print("作れる枠がありません。何もしません。")
             return
 
-    if 予備だけ:
+    if 予備だけ or AIなし:
         # compose が失敗したとき（残高切れなど）に、空いた枠を予備で埋める。API は使わない。
+        # 作成はAIなし の県も、この道で作る（作る枠と予備で埋めるかは region.json の 使う）
         今日の出典: set[str] = set()
         for e in filled.values():
             今日の出典 |= source_urls(e.get("text", ""), e.get("thread") or [])
-        # 6:00 と金曜の今週末まとめは、AI を使わずにサイトのデータから並べる（2026-11-23 統括）。作れなければ予備で埋める
+        機械の枠 = {int(x) for x in _使う.get("AIなしの枠", [6, WEEKEND_HOUR, KIFU_HOUR])} if AIなし else {6, WEEKEND_HOUR, KIFU_HOUR}
+        予備で埋める枠か = bool(_使う.get("AIなしで予備で埋める", True)) if AIなし else True
         機械の行 = []
         空き = [h for h, *_ in needed]
-        for h in [x for x in (6, WEEKEND_HOUR) if x in 空き]:
+        # 22:00 のふるさと納税は、切り口の「フック」と返礼品の一覧で組み立てる（楽天は全体の大方針なので優先。2026-12-26 統括）
+        if KIFU_HOUR in 機械の枠 and KIFU_HOUR in 空き and 地域.使う("ふるさと納税"):
+            kifu = 寄付の材料(target_date, 全投稿)
+            if kifu:
+                e = 機械の寄付(kifu)
+                item = {"id": new_id(KIFU_HOUR, existing_ids), "text": e["text"],
+                        "scheduled_at": f"{target_date.isoformat()}T{KIFU_HOUR:02d}:00:00+09:00",
+                        "thread": e["thread"], "note": e["note"]}
+                existing_ids.add(item["id"])
+                機械の行.append(json.dumps(item, ensure_ascii=False))
+                空き.remove(KIFU_HOUR)
+                print(f"{KIFU_HOUR}:00 はふるさと納税を機械で組み立てました（{kifu['name']}）\n{item['text']}")
+        # 6:00 と金曜の今週末まとめは、AI を使わずにサイトのデータから並べる（2026-11-23 統括）。作れなければ予備で埋める
+        for h in [x for x in (6, WEEKEND_HOUR) if x in 空き and x in 機械の枠]:
             e = 機械のまとめ(target_date, h, 名記, 今日の出典)
             if not e:
                 continue
@@ -3816,12 +3885,15 @@ def main() -> None:
             機械の行.append(json.dumps(item, ensure_ascii=False))
             空き.remove(h)
             print(f"{h}:00 は機械でまとめを並べました（{e['note']}）")
-        行 = 機械の行 + 予備で埋める(target_date, 空き, 記, 今日の出典, existing_ids, 名記)
+        予備の行 = 予備で埋める(target_date, 空き, 記, 今日の出典, existing_ids, 名記) if 予備で埋める枠か else []
+        行 = 機械の行 + 予備の行
         if 行 and not dry_run:
             with QUEUE_PATH.open("a", encoding="utf-8") as handle:
                 for line in 行:
                     handle.write(line + "\n")
-        print(f"予備で {len(行)} 枠を埋めました。")
+        print(f"機械で {len(機械の行)} 枠、予備で {len(予備の行)} 枠を埋めました。")
+        if not 予備で埋める枠か and 空き:
+            print("残りの枠（" + "、".join(f"{h}:00" for h in 空き) + "）は手書きで入れます（使う.AIなしで予備で埋める が false）。")
         return
 
     # ONLY_HOURS=15 のように書くと、その枠だけを作る。
@@ -3881,37 +3953,7 @@ def main() -> None:
     # （見出しのまとめは1本平均 約120回しか見られず、楽天トラベルの「催し × 宿」は数千回見られた）。
     kifu = None
     if 地域.使う("ふるさと納税") and any(hour == KIFU_HOUR for hour, *_ in needed):
-        品たち = ふるさと納税.読む()
-        # 直近14日のふるさと納税の枠（本文と返信）に出した品は避け、題材も指示で外させる（2026-11-04 運用部・福井）
-        _始め = (target_date - timedelta(days=14)).isoformat()
-        直近の寄付 = [e for e in 全投稿 if _始め <= str(e.get("scheduled_at", ""))[:10] < target_date.isoformat()
-                     and str(e.get("scheduled_at", ""))[11:13] == f"{KIFU_HOUR:02d}"]
-        _文 = "\n".join("\n".join([str(e.get("text") or ""), *[str(t) for t in (e.get("thread") or [])]]) for e in 直近の寄付)
-        避ける品 = {ふるさと納税.見せる名(p) for p in 品たち if ふるさと納税.見せる名(p) in _文} if 品たち else set()
-        # 直近14日に使った切り口（note の「切り口：◯◯」か、本文にある切り口の問い）→ 何日前
-        避ける切り口: dict[str, int] = {}
-        for e in 直近の寄付:
-            _何日前 = (target_date - datetime.strptime(str(e.get("scheduled_at"))[:10], "%Y-%m-%d").date()).days
-            _本 = "\n".join([str(e.get("note") or ""), str(e.get("text") or "")])
-            for き in ふるさと納税.切り口たち:
-                問 = str(き.get("問い") or き.get("名"))
-                # note の書き方は AI によって「切り口：◯◯」「切り口は◯◯です」とゆれる（2026-11-13 運用部・石川：
-                # 「切り口は石川の雌のカニです」を読めず、翌日も同じ切り口になった）。機械で付ける「切り口：」も見る
-                if re.search(rf"切り口\s*(?:[：:]|は)\s*{re.escape(問)}", _本) or (き.get("フック") and str(き["フック"])[:20] in _本):
-                    避ける切り口[問] = min(_何日前, 避ける切り口.get(問, 999))
-        まとめ = ふるさと納税.今日のまとめ(target_date, 品たち, いくつ=3, 避ける=避ける品, 避ける切り口=避ける切り口) if 品たち else None
-        if まとめ:
-            kifu = {
-                "name": まとめ["切り口"]["問い"],
-                "フック": まとめ["切り口"].get("フック", ""),
-                "件数": len(まとめ["品"]),
-                "一覧": ふるさと納税.一覧の行(まとめ),
-                "raw": まとめ,
-                "直近": [f"{str(e.get('scheduled_at'))[:10]}：{(e.get('text') or '').splitlines()[0][:60]}" for e in sorted(直近の寄付, key=lambda x: str(x.get("scheduled_at")))],
-            }
-            print(f"ふるさと納税の枠: {KIFU_HOUR}:00 ｜ {kifu['name']}（{kifu['件数']} 件）")
-        else:
-            print(f"::warning::ふるさと納税で立つ切り口がありません。{KIFU_HOUR}:00 はふつうの紹介にします。")
+        kifu = 寄付の材料(target_date, 全投稿)
 
     # むぎ型（クーポン1本だけの短文）。5と0のつく日に出す。
     mugi = None
