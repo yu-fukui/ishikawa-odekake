@@ -13,9 +13,11 @@ on:
   # GitHub の schedule は 2〜3 時間遅れて動き、cron-job.org の起動と合わせて毎日2回
   # まるごと収集していた（1回あたり約1ドル）。cron-job.org の起動だけを残す。
   # 2026-12-27 代表「増やす」（統括経由）：週3回（月・水・金）に。cron-job.org の石川の行は月・木だけなので、
-  # 水・金は GitHub の schedule で起こす（日本時間 7:00。遅れても朝のうち。月は cron-job.org、木は曜日の判定で集めない）
-  schedule:
-    - cron: "0 22 * * 2,4"
+  # 水・金は、cron-job.org が10分おきに起こす予約投稿の 7:00 の回（22:0x UTC）のあとに起こす
+  # （GitHub の schedule は遅れ・止まりがあるので使わない。2026-12-27 統括）。月・木はこの起こし方では集めない（cron-job.org で起きる）
+  workflow_run:
+    workflows: ["Threads 予約投稿"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -43,7 +45,12 @@ jobs:
   # 手で回したとき（workflow_dispatch）は曜日にかかわらず集める。
   # 起動そのものは毎日あるので、状態まとめの「今日走ったか」は毎日の見張りに使える。
   day:
+    # 予約投稿のあとに起きるのは 7:00〜7:09 の回だけ（ほかの回はここで止める）
+    if: ${{ github.event_name != 'workflow_run' || contains(github.event.workflow_run.created_at, 'T22:0') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       run: ${{ steps.day.outputs.run }}
     steps:
@@ -59,6 +66,19 @@ jobs:
           # 軽くする期間は、その曜日だけ（2026-11-21 代表「A」：石川も福井と同じように軽くする。11月末まで木曜だけ）
           light=$(python3 -c "import json,os; d=json.load(open('neta/設定.json')) if os.path.exists('neta/設定.json') else {}; k=d.get('軽くする') or {}; print(' '.join(map(str, k.get('情報集めの曜日', []))) if k.get('情報集めの曜日') and '$(TZ=Asia/Tokyo date +%F)' <= k.get('まで', '') else '')")
           if [ -n "$light" ]; then days="$light"; echo "軽くする期間なので、集めるのは曜日番号 ${days} だけ"; fi
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            # 予約投稿のあとの起こし方は水・金だけ（月・木は cron-job.org）。7:0x の回が2本以上あっても、先に起きた1本だけが集める
+            if [ "$dow" != "3" ] && [ "$dow" != "5" ]; then
+              echo "予約投稿のあとの起こし方は水・金だけです（今日は曜日番号 ${dow}）。"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            day=$(date -u +%Y-%m-%d)
+            earlier=$(curl -s -H "Authorization: Bearer ${{ github.token }}" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/neta-collect.yml/runs?per_page=30&created=${day}" \
+              | python3 -c "import json,sys; print(sum(1 for r in json.load(sys.stdin).get('workflow_runs', []) if r['id'] < ${{ github.run_id }} and r['created_at'][:15] in ('${day}T22:0', '${day}T22:1', '${day}T22:2')))")
+            if [ "${earlier:-0}" != "0" ]; then
+              echo "同じ朝に先に起きた回があるので、この回は集めません。"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [[ " $days " == *" $dow "* ]]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
