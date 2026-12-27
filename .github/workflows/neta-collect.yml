@@ -3,7 +3,7 @@ name: ネタ帳を埋める
 # neta/設定.json の「通す質問」で Web 検索し、出典URLの辿れる出来事だけを
 # neta/ネタ帳.md の「書き足す場所」の下に追記してコミットする。
 #
-# 毎朝 7:00 (JST) に外部 cron（cron-job.org）から neta-collect で起動する（集めるのは月・木）。
+# 毎朝 7:00 (JST) に外部 cron（cron-job.org。月・木）と GitHub の schedule（水・金）で起動する（集めるのは月・水・金）。
 # 手で回したいときは Actions タブ → このワークフロー → Run workflow。
 on:
   # 外部 cron（cron-job.org）から叩く入口。
@@ -12,6 +12,10 @@ on:
   # 2026-10-08 代表指示「情報あつめ、どちらも正常に動いているなら、片方は止めてください」。
   # GitHub の schedule は 2〜3 時間遅れて動き、cron-job.org の起動と合わせて毎日2回
   # まるごと収集していた（1回あたり約1ドル）。cron-job.org の起動だけを残す。
+  # 2026-12-27 代表「増やす」（統括経由）：週3回（月・水・金）に。cron-job.org の石川の行は月・木だけなので、
+  # 水・金は GitHub の schedule で起こす（日本時間 7:00。遅れても朝のうち。月は cron-job.org、木は曜日の判定で集めない）
+  schedule:
+    - cron: "0 22 * * 2,4"
   workflow_dispatch:
     inputs:
       dry_run:

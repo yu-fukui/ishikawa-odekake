@@ -197,8 +197,8 @@ if (SKIP_API) {
     }
     for (const w of snapshot.ワークフロー) {
       if (毎日[w.ファイル] && w.今日走ったか === true && w.判定 === "失敗") 警告.push(`${毎日[w.ファイル]}（${w.ファイル}）が今日失敗しています。${w.最後の失敗?.理由 ? "理由：" + JSON.stringify(w.最後の失敗.理由).slice(0, 200) : "Actions のログを確かめてください"}`);
-      // 情報集めは月・木だけ（2026-10-08 代表、10-28「週3にして」、11-07「週2回に」）。ほかの曜日は「まだ走っていない」を出さない（2026-10-24 運用部・石川）
-      const 集める日 = [1, 4].includes(new Date(`${today}T00:00:00Z`).getUTCDay());
+      // 情報集めの起動は月・木（cron-job.org）と水・金（GitHub の schedule。2026-12-27 代表「増やす」で週3回）。集めるのは月・水・金（2026-10-08 代表、10-28「週3にして」、11-07「週2回に」）。ほかの曜日は「まだ走っていない」を出さない（2026-10-24 運用部・石川）
+      const 集める日 = [1, 3, 4, 5].includes(new Date(`${today}T00:00:00Z`).getUTCDay());
       if (w.ファイル === "neta-collect.yml" && !集める日) continue;
       // 翌日ぶんの作成は20時。それより前（夜中・朝の health）は「まだ走っていない」が当たり前なので出さない（2026-12-27）
       const 今の時 = Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo", hour: "numeric", hour12: false }));
