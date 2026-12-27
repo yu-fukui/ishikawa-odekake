@@ -63,9 +63,14 @@ async function workflows() {
     const file = wf.path.split("/").pop();
     const item = { 名前: wf.name, ファイル: file, 有効: wf.state === "active" };
     try {
-      const { workflow_runs: 全部 } = await gh(`/repos/${REPO}/actions/workflows/${wf.id}/runs?per_page=100`);
       // job の if で飛ばした回（skipped。予約投稿のあとに起きて、時刻が違うので何もしなかった回）は数えない（2026-12-27）
-      const runs = 全部.filter((r) => r.conclusion !== "skipped");
+      // 10分おきに飛ばした回が並ぶので、飛ばしていない回が見つかるまで5ページ（500回ぶん）まで読む（2026-12-28）
+      let runs = [];
+      for (let page = 1; page <= 5; page++) {
+        const { workflow_runs: 全部 } = await gh(`/repos/${REPO}/actions/workflows/${wf.id}/runs?per_page=100&page=${page}`);
+        runs = runs.concat(全部.filter((r) => r.conclusion !== "skipped"));
+        if (runs.length >= 5 || 全部.length < 100) break;
+      }
       const last = runs[0];
       if (!last) {
         result.push({ ...item, 判定: "一度も走っていない" });
