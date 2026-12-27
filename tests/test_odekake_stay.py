@@ -2,6 +2,11 @@ import os
 from pathlib import Path as _P
 
 # 福井のデータで書いたテストなので、どの県のリポジトリでも福井の設定で走らせる
+# 先に読まれた「地域」（その県の region.json）が残っていると福井の設定にならないので、読み直してから元に戻す
+# （2026-12-27：石川で、ほかのテストが先に compose を読むと6件落ちていた）
+import sys as _sys
+_元の地域 = _sys.modules.pop("地域", None)
+_元のREGION = os.environ.get("REGION_FILE")
 os.environ["REGION_FILE"] = str(_P(__file__).resolve().parent / "region_fukui.json")
 import importlib.util
 import unittest
@@ -11,6 +16,13 @@ _path = Path(__file__).resolve().parent.parent / "scripts" / "おでかけ_宿.p
 _spec = importlib.util.spec_from_file_location("odekake_stay", _path)
 stay = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(stay)
+_sys.modules.pop("地域", None)
+if _元の地域 is not None:
+    _sys.modules["地域"] = _元の地域
+if _元のREGION is None:
+    os.environ.pop("REGION_FILE", None)
+else:
+    os.environ["REGION_FILE"] = _元のREGION
 
 HOTEL = {
     "番号": 168,

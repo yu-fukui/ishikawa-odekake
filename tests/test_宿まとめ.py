@@ -6,11 +6,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+# 福井のデータ（福井市の宿）で書いたテストなので、どの県のリポジトリでも福井の設定で読み直し、読んだあと元に戻す
+# （2026-12-27：石川では test_post_shape が落ちていた）
+import os  # noqa: E402
+_元 = {k: sys.modules.pop(k) for k in ("地域", "宿") if k in sys.modules}
+_元のREGION = os.environ.get("REGION_FILE")
+os.environ["REGION_FILE"] = str(ROOT / "tests" / "region_fukui.json")
 import 宿  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("宿まとめ", ROOT / "scripts" / "宿まとめの投稿.py")
 宿まとめ = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(宿まとめ)
+for _k in ("地域", "宿"):
+    sys.modules.pop(_k, None)
+sys.modules.update(_元)
+if _元のREGION is None:
+    os.environ.pop("REGION_FILE", None)
+else:
+    os.environ["REGION_FILE"] = _元のREGION
 
 
 class RoundupTest(unittest.TestCase):
