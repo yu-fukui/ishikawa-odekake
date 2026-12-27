@@ -1,6 +1,6 @@
 {
   "リポジトリ": "yu-fukui/ishikawa-odekake",
-  "作成時刻": "2026-12-28 02:28 JST",
+  "作成時刻": "2026-12-28 04:36 JST",
   "今日": "2026-12-28",
   "状態": "要確認",
   "明日のキュー": {
@@ -115,14 +115,14 @@
       "ファイル": "health-snapshot.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 02:27 JST",
+        "時刻": "2026-12-28 04:35 JST",
         "結果": "in_progress",
-        "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52145054074"
+        "きっかけ": "workflow_dispatch",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52160704144"
       },
-      "最後の成功": "2026-12-27 20:02 JST",
+      "最後の成功": "2026-12-28 02:27 JST",
       "今日走ったか": true,
-      "24時間の実行": 2,
+      "24時間の実行": 3,
       "24時間の失敗": 0,
       "判定": "実行中"
     },
@@ -166,23 +166,37 @@
       "名前": "ネタ帳を埋める",
       "ファイル": "neta-collect.yml",
       "有効": true,
-      "判定": "一度も走っていない"
+      "最後の実行": {
+        "時刻": "2026-12-24 07:00 JST",
+        "結果": "success",
+        "きっかけ": "repository_dispatch",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/51448235054"
+      },
+      "最後の成功": "2026-12-24 07:00 JST",
+      "今日走ったか": false,
+      "24時間の実行": 0,
+      "24時間の失敗": 0,
+      "最後の失敗": {
+        "時刻": "2026-12-10 07:00 JST",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/48415487496"
+      },
+      "判定": "成功"
     },
     {
       "名前": "おでかけサイトの更新",
       "ファイル": "odekake.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-27 07:37 JST",
-        "結果": "success",
-        "きっかけ": "push",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52019197312"
+        "時刻": "2026-12-28 04:36 JST",
+        "結果": "in_progress",
+        "きっかけ": "schedule",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52160725766"
       },
-      "最後の成功": "2026-12-27 07:37 JST",
-      "今日走ったか": false,
-      "24時間の実行": 2,
+      "最後の成功": "2026-12-28 04:34 JST",
+      "今日走ったか": true,
+      "24時間の実行": 3,
       "24時間の失敗": 0,
-      "判定": "成功"
+      "判定": "実行中"
     },
     {
       "名前": "投稿の数字を取る",
@@ -277,14 +291,14 @@
       "ファイル": "test.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-27 20:46 JST",
+        "時刻": "2026-12-28 04:35 JST",
         "結果": "success",
         "きっかけ": "push",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52103762116"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52160705248"
       },
-      "最後の成功": "2026-12-27 20:46 JST",
-      "今日走ったか": false,
-      "24時間の実行": 13,
+      "最後の成功": "2026-12-28 04:35 JST",
+      "今日走ったか": true,
+      "24時間の実行": 14,
       "24時間の失敗": 10,
       "最後の失敗": {
         "時刻": "2026-12-27 20:22 JST",
@@ -333,12 +347,12 @@
       "ファイル": "threads-post.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 02:20 JST",
+        "時刻": "2026-12-28 04:30 JST",
         "結果": "success",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52144154841"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52160049903"
       },
-      "最後の成功": "2026-12-28 02:20 JST",
+      "最後の成功": "2026-12-28 04:30 JST",
       "今日走ったか": true,
       "24時間の実行": 100,
       "24時間の失敗": 0,
@@ -385,16 +399,16 @@
       "ファイル": "pages-build-deployment",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 01:56 JST",
-        "結果": "success",
+        "時刻": "2026-12-28 04:35 JST",
+        "結果": "queued",
         "きっかけ": "dynamic",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52141207382"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52160704078"
       },
-      "最後の成功": "2026-12-28 01:56 JST",
+      "最後の成功": "2026-12-28 04:34 JST",
       "今日走ったか": true,
-      "24時間の実行": 31,
+      "24時間の実行": 33,
       "24時間の失敗": 0,
-      "判定": "成功"
+      "判定": "実行中"
     }
   ],
   "警告": [
