@@ -1,119 +1,19 @@
 {
   "リポジトリ": "yu-fukui/ishikawa-odekake",
-  "作成時刻": "2026-12-28 20:03 JST",
-  "今日": "2026-12-28",
+  "作成時刻": "2026-12-29 06:38 JST",
+  "今日": "2026-12-29",
   "状態": "ok",
   "明日のキュー": {
-    "対象日": "2026-12-29",
-    "本数": 9,
-    "手書きの本数": 7,
+    "対象日": "2026-12-30",
+    "本数": 0,
+    "手書きの本数": 0,
     "予定本数": 10,
-    "足りない": 1,
-    "時刻": [
-      "06:00",
-      "12:00",
-      "12:30",
-      "14:00",
-      "15:00",
-      "19:00",
-      "21:00",
-      "22:00",
-      "23:00"
-    ],
+    "足りない": 10,
+    "時刻": [],
+    "土曜12時のまとめ": "まだ入っていない（作成が新店まとめを並べられなかった。運用部が手で入れる枠）",
     "同じ時刻が2本以上": [],
     "読めない行": [],
-    "投稿": [
-      {
-        "id": "p-2026122806-94wd",
-        "時刻": "06:00",
-        "1行目": "野々市市に、焼肉店「焼肉たなか商店」があります。1,000円〜のランチセットがあ",
-        "文字数": 152,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026122812-jvoa",
-        "時刻": "12:00",
-        "1行目": "2027年3月20日（土）・21日（日）、野々市市で「第37回全国椿サミット」が",
-        "文字数": 73,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026122912-uketsuke",
-        "時刻": "12:30",
-        "1行目": "石川で開かれるイベントの掲載を受け付けています。",
-        "文字数": 152,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": false,
-        "PRあり": true
-      },
-      {
-        "id": "p-2026122814-ya46",
-        "時刻": "14:00",
-        "1行目": "12月26日（土）オープン、金沢市木ノ新保町1-1の金沢百番街Rinto広場に「",
-        "文字数": 197,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026122915-mild",
-        "時刻": "15:00",
-        "1行目": "小松市に泊まるなら、サウナのある宿で選びたい。",
-        "文字数": 328,
-        "本文にリンク": true,
-        "続きにリンク": false,
-        "出典元あり": false,
-        "PRあり": true
-      },
-      {
-        "id": "p-2026122819-nwf2",
-        "時刻": "19:00",
-        "1行目": "12月26日（土）オープン、金沢市木ノ新保町1-1の金沢百番街Rinto（正面エ",
-        "文字数": 176,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026122821-403t",
-        "時刻": "21:00",
-        "1行目": "県外の人に驚かれた、石川の冬の車の習慣といえば？ひと言で教えてください。",
-        "文字数": 44,
-        "本文にリンク": false,
-        "続きにリンク": false,
-        "出典元あり": false,
-        "PRあり": false
-      },
-      {
-        "id": "p-2026122822-lldc",
-        "時刻": "22:00",
-        "1行目": "石川のカニの、雌の呼び名が知りたい。でも、雄とどう違うのか分からない。",
-        "文字数": 139,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": false,
-        "PRあり": true
-      },
-      {
-        "id": "p-2026122823-l9vg",
-        "時刻": "23:00",
-        "1行目": "金沢市堀川新町に、居酒屋「さかな酒場 魚星 金沢駅前店」があります。",
-        "文字数": 63,
-        "本文にリンク": false,
-        "続きにリンク": true,
-        "出典元あり": true,
-        "PRあり": false
-      }
-    ]
+    "投稿": []
   },
   "ワークフロー": [
     {
@@ -121,12 +21,12 @@
       "ファイル": "affiliate-check.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 02:02 JST",
+        "時刻": "2026-12-29 05:59 JST",
         "結果": "success",
         "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52141918084"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52384355049"
       },
-      "最後の成功": "2026-12-28 02:02 JST",
+      "最後の成功": "2026-12-29 05:59 JST",
       "今日走ったか": true,
       "24時間の実行": 1,
       "24時間の失敗": 0,
@@ -147,7 +47,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52232151976"
       },
       "最後の成功": "2026-12-28 14:30 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 0,
       "最後の失敗": {
@@ -161,12 +61,12 @@
       "ファイル": "balance-check.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 02:02 JST",
+        "時刻": "2026-12-29 05:58 JST",
         "結果": "success",
         "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52141895577"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52384202045"
       },
-      "最後の成功": "2026-12-28 02:02 JST",
+      "最後の成功": "2026-12-29 05:58 JST",
       "今日走ったか": true,
       "24時間の実行": 1,
       "24時間の失敗": 0,
@@ -193,7 +93,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52245248009"
       },
       "最後の成功": "2026-12-28 16:08 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 0,
       "判定": "成功"
@@ -203,14 +103,14 @@
       "ファイル": "health-snapshot.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 20:02 JST",
+        "時刻": "2026-12-29 06:38 JST",
         "結果": "in_progress",
-        "きっかけ": "workflow_run",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52281334250"
+        "きっかけ": "schedule",
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52390984805"
       },
-      "最後の成功": "2026-12-28 04:35 JST",
+      "最後の成功": "2026-12-28 20:02 JST",
       "今日走ったか": true,
-      "24時間の実行": 3,
+      "24時間の実行": 2,
       "24時間の失敗": 0,
       "判定": "実行中"
     },
@@ -225,7 +125,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52222045760"
       },
       "最後の成功": "2026-12-28 13:09 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 0,
       "最後の失敗": {
@@ -261,7 +161,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52177966580"
       },
       "最後の成功": "2026-12-28 07:01 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 2,
       "24時間の失敗": 0,
       "最後の失敗": {
@@ -281,8 +181,8 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52160725766"
       },
       "最後の成功": "2026-12-28 04:36 JST",
-      "今日走ったか": true,
-      "24時間の実行": 2,
+      "今日走ったか": false,
+      "24時間の実行": 0,
       "24時間の失敗": 0,
       "判定": "成功"
     },
@@ -297,7 +197,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52192284320"
       },
       "最後の成功": "2026-12-28 09:05 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 0,
       "判定": "成功"
@@ -307,14 +207,14 @@
       "ファイル": "queue-check.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-27 20:46 JST",
+        "時刻": "2026-12-28 20:21 JST",
         "結果": "success",
         "きっかけ": "push",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52103762155"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52284325965"
       },
-      "最後の成功": "2026-12-27 20:46 JST",
+      "最後の成功": "2026-12-28 20:21 JST",
       "今日走ったか": false,
-      "24時間の実行": 2,
+      "24時間の実行": 1,
       "24時間の失敗": 0,
       "判定": "成功"
     },
@@ -323,12 +223,12 @@
       "ファイル": "replies-read.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 05:53 JST",
+        "時刻": "2026-12-29 05:53 JST",
         "結果": "success",
         "きっかけ": "workflow_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52169898599"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52383354935"
       },
-      "最後の成功": "2026-12-28 05:53 JST",
+      "最後の成功": "2026-12-29 05:53 JST",
       "今日走ったか": true,
       "24時間の実行": 1,
       "24時間の失敗": 0,
@@ -343,12 +243,12 @@
       "ファイル": "spare-fill.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-27 23:40 JST",
+        "時刻": "2026-12-28 23:40 JST",
         "結果": "success",
         "きっかけ": "workflow_run",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52124342767"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52317566459"
       },
-      "最後の成功": "2026-12-27 23:40 JST",
+      "最後の成功": "2026-12-28 23:40 JST",
       "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 0,
@@ -365,7 +265,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52209144303"
       },
       "最後の成功": "2026-12-28 11:23 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 2,
       "24時間の失敗": 0,
       "最後の失敗": {
@@ -379,15 +279,15 @@
       "ファイル": "test.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 04:35 JST",
+        "時刻": "2026-12-28 20:21 JST",
         "結果": "success",
         "きっかけ": "push",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52160705248"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52284325958"
       },
-      "最後の成功": "2026-12-28 04:35 JST",
-      "今日走ったか": true,
-      "24時間の実行": 6,
-      "24時間の失敗": 2,
+      "最後の成功": "2026-12-28 20:21 JST",
+      "今日走ったか": false,
+      "24時間の実行": 2,
+      "24時間の失敗": 0,
       "最後の失敗": {
         "時刻": "2026-12-27 20:22 JST",
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52100973562"
@@ -421,7 +321,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52280959997"
       },
       "最後の成功": "2026-12-28 20:00 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 0,
       "最後の失敗": {
@@ -435,12 +335,12 @@
       "ファイル": "threads-post.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 20:00 JST",
+        "時刻": "2026-12-29 06:30 JST",
         "結果": "success",
         "きっかけ": "repository_dispatch",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52280996299"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52389712786"
       },
-      "最後の成功": "2026-12-28 20:00 JST",
+      "最後の成功": "2026-12-29 06:30 JST",
       "今日走ったか": true,
       "24時間の実行": 100,
       "24時間の失敗": 0,
@@ -457,7 +357,7 @@
         "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52276090941"
       },
       "最後の成功": "2026-12-28 19:29 JST",
-      "今日走ったか": true,
+      "今日走ったか": false,
       "24時間の実行": 1,
       "24時間の失敗": 0,
       "判定": "成功"
@@ -467,12 +367,12 @@
       "ファイル": "threads-review.yml",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 01:56 JST",
+        "時刻": "2026-12-29 05:46 JST",
         "結果": "success",
         "きっかけ": "schedule",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52141136433"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52382315835"
       },
-      "最後の成功": "2026-12-28 01:56 JST",
+      "最後の成功": "2026-12-29 05:46 JST",
       "今日走ったか": true,
       "24時間の実行": 1,
       "24時間の失敗": 0,
@@ -487,14 +387,14 @@
       "ファイル": "pages-build-deployment",
       "有効": true,
       "最後の実行": {
-        "時刻": "2026-12-28 20:02 JST",
+        "時刻": "2026-12-29 06:01 JST",
         "結果": "success",
         "きっかけ": "dynamic",
-        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52281295509"
+        "URL": "https://github.com/yu-fukui/ishikawa-odekake/actions/runs/52384727732"
       },
-      "最後の成功": "2026-12-28 20:02 JST",
+      "最後の成功": "2026-12-29 06:01 JST",
       "今日走ったか": true,
-      "24時間の実行": 35,
+      "24時間の実行": 23,
       "24時間の失敗": 0,
       "判定": "成功"
     }
