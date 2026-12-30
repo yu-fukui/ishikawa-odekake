@@ -205,8 +205,17 @@ if (SKIP_API) {
     for (const w of snapshot.ワークフロー) {
       if (毎日[w.ファイル] && w.今日走ったか === true && w.判定 === "失敗") 警告.push(`${毎日[w.ファイル]}（${w.ファイル}）が今日失敗しています。${w.最後の失敗?.理由 ? "理由：" + JSON.stringify(w.最後の失敗.理由).slice(0, 200) : "Actions のログを確かめてください"}`);
       // 情報集めの起動は月・木（cron-job.org）と水・金（予約投稿の 7:0x の回のあと。2026-12-27 代表「増やす」で週3回）。集めるのは月・水・金（2026-10-08 代表、10-28「週3にして」、11-07「週2回に」）。ほかの曜日は「まだ走っていない」を出さない（2026-10-24 運用部・石川）
-      const 集める日 = [1, 3, 4, 5].includes(new Date(`${today}T00:00:00Z`).getUTCDay());
+      // 集める曜日は、neta-collect.yml の「集める日か」と同じ決め方にそろえる（2026-12-31 統括「集める曜日だけ見るように」）：
+      // neta/設定.json の「軽くする」の期間中はその「情報集めの曜日」、それ以外は 月・木（neta-collect.yml の days="1 4"）（1=月 … 7=日）
+      let 集める曜日 = [1, 4];
+      try {
+        const 軽く = JSON.parse(fs.readFileSync("neta/設定.json", "utf8"))["軽くする"] || {};
+        if (軽く["情報集めの曜日"]?.length && today <= (軽く["まで"] || "")) 集める曜日 = 軽く["情報集めの曜日"];
+      } catch {}
+      const 集める日 = 集める曜日.map((d) => d % 7).includes(new Date(`${today}T00:00:00Z`).getUTCDay());
       if (w.ファイル === "neta-collect.yml" && !集める日) continue;
+      // 集める日でも、起こすのは 7:00（cron-job.org・予約投稿の 7:0x の回のあと）。それより前の health では「まだ走っていない」を出さない
+      if (w.ファイル === "neta-collect.yml" && Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo", hour: "numeric", hour12: false })) < 8) continue;
       // 翌日ぶんの作成は20時。それより前（夜中・朝の health）は「まだ走っていない」が当たり前なので出さない（2026-12-27）
       const 今の時 = Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo", hour: "numeric", hour12: false }));
       if (w.ファイル === "threads-compose.yml" && 今の時 < 21) continue;
