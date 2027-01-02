@@ -56,7 +56,11 @@ EVENT_WORDS = ("開催", "まつり", "祭", "フェス", "展", "イベント",
 _DOW = r"(?:\s*[(（][月火水木金土日祝・]+[)）])?"
 _MD = r"(\d{1,2})/(\d{1,2})" + _DOW
 # 9/26-10/12、10/3-4、9/10〜11/3 のような期間
-RANGE = re.compile(_MD + r"\s*[-〜～－–]\s*(?:(\d{1,2})/)?(\d{1,2})(?!\d)")
+# 「2026年12/17〜2027年1/31」のように、終わりの前に年が入るものも期間として読む（2027-01-02：読めずに休館日を会期にしていた）
+RANGE = re.compile(_MD + r"\s*[-〜～－–]\s*(?:\d{4}年)?(?:(\d{1,2})/)?(\d{1,2})(?![\d月])")
+# 「年末年始(12/28〜1/2)は休館」「12/3も休館」のような休みの日付は会期ではないので、読む前に外す（2027-01-02 運用部・石川）。
+# 「（休館日を除く）」は会期の添え書きなので外さない
+CLOSED = re.compile(r"[^、。]*[はがも](?:休館|休業|休園|休場)")
 SINGLE = re.compile(_MD)
 # 「10/17・18」「10/24（土）・25（日）」のように、同じ月の日だけを「・」で続けたもの
 SAME_MONTH_DAYS = re.compile(r"\s*・\s*(\d{1,2})(?![\d/])" + _DOW)
@@ -110,6 +114,10 @@ def discrete_days(text: str, base: date) -> list[date]:
 
 def parse_dates(text: str, base: date) -> tuple[date | None, date | None]:
     """本文から (始まり, 終わり) を読む。読めなければ (None, None)。"""
+    # 休みの日付を外しても日付が残るときだけ外す（休みの案内しか日付が無い本文は、これまでどおり読む）
+    without_closed = CLOSED.sub("", text)
+    if re.search(r"\d{1,2}/\d{1,2}|\d{1,2}月\d{1,2}日", without_closed):
+        text = without_closed
     found: list[date] = []
 
     m = RANGE.search(text)
@@ -152,6 +160,8 @@ def parse_dates(text: str, base: date) -> tuple[date | None, date | None]:
             until = until or bool(UNTIL.match(text[pos:]))
     if not found:
         return None, None
+    # 「〜12/15(火)、…」のように頭が「〜」で始まるものも「◯日まで」と同じに扱う
+    until = until or text.lstrip().startswith(("〜", "～"))
     if until and len(found) == 1 and base < found[0]:
         # 「◯日まで」だけのときは、書いた日から続いているものとして扱う
         return base, found[0]

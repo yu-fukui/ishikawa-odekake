@@ -94,6 +94,22 @@ class ParseDatesTest(unittest.TestCase):
         self.assertEqual(odekake.parse_dates("参加者募集中", BASE), (None, None))
 
 
+class ClosedDaysTest(unittest.TestCase):
+    """休館日を会期と読み違えない（2027-01-02 運用部・石川：成巽閣の展示が 12/28〜1/2 になっていた）"""
+
+    def test_年をまたぐ会期と休館日(self):
+        t = "2026年12/17(木)〜2027年1/31(日)、成巽閣で展示。開館 9:00〜17:00、毎週水曜と年末年始(12/28〜1/2)は休館。"
+        self.assertEqual(odekake.parse_dates(t, date(2027, 1, 1)), (date(2026, 12, 17), date(2027, 1, 31)))
+
+    def test_休館の案内しか日付が無いときはそのまま読む(self):
+        self.assertEqual(odekake.parse_dates("年末年始(12/28〜1/2)は休館します", date(2027, 1, 1)),
+                         (date(2026, 12, 28), date(2027, 1, 2)))
+
+    def test_冬休みは休みの日付として外さない(self):
+        self.assertEqual(odekake.parse_dates("冬休み(12/26〜1/7)の工作教室", date(2026, 12, 20)),
+                         (date(2026, 12, 26), date(2027, 1, 7)))
+
+
 class GuessTest(unittest.TestCase):
     def test_area_uses_earliest_place(self):
         self.assertEqual(odekake.guess_area("あわら市温泉の店。三国産海鮮を使う"), "あわら市")
